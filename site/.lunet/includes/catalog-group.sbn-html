@@ -1,0 +1,55 @@
+<section class="catalog-group" id="{{ g.id }}" tabindex="-1" aria-labelledby="{{ g.id }}-title">
+  <header class="group-heading"><h3 id="{{ g.id }}-title">{{ localized g.label g.alt }}</h3><span data-group-count>{{ g.entries.size }}</span></header>
+  <div class="column-labels" aria-hidden="true">
+    <span>{{ localized ui.columns.title hant.columns.title }}</span>
+    <span>{{ localized ui.columns.episodes hant.columns.episodes }}</span>
+    <span>{{ localized ui.columns.tags hant.columns.tags }}</span>
+    <span>{{ localized ui.columns.status hant.columns.status }}</span>
+    <span>{{ text "subtitle" }}</span>
+  </div>
+  <ul class="entries" role="list">
+    {{~ for entry in g.entries ~}}
+    {{~
+      state = ui.status[entry.status]
+      row_id = g.id + "-" + for.index
+      hant_title = entry.title_zh_hant ?? titles[entry.title] ?? entry.title
+      alt_title = hant_title != entry.title
+      hans_key = title_key entry.title
+      hant_key = title_key hant_title
+      ja_key = null
+      en_key = null
+      if entry.title_ja
+        ja_key = title_key entry.title_ja
+      end
+      if entry.title_en
+        en_key = title_key entry.title_en
+      end
+      show_ja = ja_key && ja_key != hans_key && ja_key != hant_key
+      show_en = en_key && en_key != hans_key && en_key != hant_key && en_key != ja_key
+    ~}}
+    <li class="entry" data-entry data-title-hans="{{ entry.title | html.escape }}"{{ if alt_title }} data-title-hant="{{ hant_title | html.escape }}"{{ end }}{{ if entry.title_ja && !show_ja }} data-duplicate-ja="{{ entry.title_ja | html.escape }}"{{ end }}{{ if entry.title_en && !show_en }} data-duplicate-en="{{ entry.title_en | html.escape }}"{{ end }} data-status="{{ entry.status | html.escape }}" data-status-group="{{ state.group }}" data-has-sub="{{ if entry.subtitle_url }}yes{{ else }}no{{ end }}" data-lang-type="{{ if entry.extra == 'JPCH' }}bilingual{{ else }}chinese{{ end }}" data-collab="{{ entry.collaborator | html.escape }}">
+      <div class="names">
+        <div class="title">
+          <button class="expand-toggle" type="button" hidden aria-expanded="false" aria-labelledby="{{ row_id }}">
+            <span class="chevron" aria-hidden="true">▸</span>
+          </button>
+          <span class="title-text" id="{{ row_id }}">{{ localized entry.title hant_title }}</span>
+        </div>
+        {{~ if show_ja || show_en ~}}
+        <div class="aliases">{{ if show_ja }}<span class="alias alias-ja" lang="ja">{{ entry.title_ja | html.escape }}</span>{{ end }}{{ if show_en }}<span class="alias alias-en" lang="en">{{ entry.title_en | html.escape }}</span>{{ end }}</div>
+        {{~ end ~}}
+      </div>
+      <div class="meta">
+        <span class="episodes">{{ if entry.episodes != null }}<span class="ep-value">{{ entry.episodes }} {{ text "episodes" }}</span>{{ else }}<span class="empty-cell" aria-hidden="true">—</span>{{ end }}</span>
+        <div class="tags">
+          {{~ if entry.extra ~}}<span class="fact-extra">{{ localized ui.extras[entry.extra] hant.extras[entry.extra] }}</span>{{~ end ~}}
+          {{~ if entry.collaborator ~}}<span class="fact-collab">{{ text "collab" }} · {{ entry.collaborator | html.escape }}</span>{{~ end ~}}
+          {{~ if !entry.extra && !entry.collaborator ~}}<span class="empty-cell" aria-hidden="true">—</span>{{~ end ~}}
+        </div>
+      </div>
+      <span class="state" data-tone="{{ state.tone }}"{{ if state.note }} data-note="{{ entry.status | html.escape }}" title="{{ state.note | html.escape }}"{{ end }}>{{ localized state.label hant.status[entry.status].label }}</span>
+      {{~ if entry.subtitle_url ~}}<a class="subtitle" href="{{ entry.subtitle_url | html.escape }}" target="_blank" rel="noopener noreferrer" id="{{ row_id }}-sub" aria-labelledby="{{ row_id }} {{ row_id }}-sub">{{ text "subtitle" }}</a>{{~ else ~}}<span class="no-subtitle" aria-hidden="true">—</span>{{~ end ~}}
+    </li>
+    {{~ end ~}}
+  </ul>
+</section>

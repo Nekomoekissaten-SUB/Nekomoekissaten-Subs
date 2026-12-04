@@ -1,0 +1,4 @@
++++
+layout_type = "sitemap"
++++
+<!-- With a source sitemap, Lunet adds the Pages base path only once to the robots URL. -->

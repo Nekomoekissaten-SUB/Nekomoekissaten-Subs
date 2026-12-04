@@ -1,0 +1,149 @@
+---
+title: 字幕项目目录
+---
+{{~
+  ui = site.data.ui
+  hant = site.data.ui_hant
+  seasons = object.keys site.data.seasons | array.sort | array.reverse
+  title_data = site.data.titles_zh_hant ?? {}
+  titles = title_data.translations ?? title_data
+  title_keys = title_data.normalized ?? {}
+  groups = []
+  years = []
+  total = 0
+  for key in seasons
+    year = key | string.slice 0 4
+    month = key | string.slice 5 2
+    if !(array.contains years year)
+      years = years | array.add year
+    end
+    season = year + " " + ui.year + " " + ui.months[month]
+    short_month = ui.months[month] | string.replace " " ""
+    groups = groups | array.add {family: "tv", id: "season-" + key, year: year, short: short_month, label: season, alt: season, entries: site.data.seasons[key].project}
+  end
+  for family in ui.navigation_order
+    for key in ui.navigation[family].categories
+      if site.data.categories[key]
+        groups = groups | array.add {family: family, id: "category-" + key, label: ui.categories[key], alt: hant.categories[key], entries: site.data.categories[key].project}
+      end
+    end
+  end
+  for g in groups
+    total = total + g.entries.size
+  end
+  func localized(a, b)
+    if a == b
+      ret a | html.escape
+    end
+    ret '<span class="sc">' + (a | html.escape) + '</span><span class="tc">' + (b | html.escape) + '</span>'
+  end
+  func text(key)
+    ret localized ui[key] hant[key]
+  end
+  func title_key(value)
+    ret title_keys[value] ?? (value | string.downcase)
+  end
+  func client_locale(locale)
+    ret {heading: locale.heading, brand: locale.brand, intro: locale.intro, search_hint: locale.search_hint, aria: locale.aria, close: locale.close, status_detail: locale.status_detail, status: locale.status, remove: locale.remove, group: locale.group, sub: locale.sub, language: locale.language, production: locale.production, hits: locale.hits}
+  end
+~}}
+{{~ func identity ~}}
+  <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9Zm13 1h2a2 2 0 0 1 0 4h-2M3 21h16M7 6l1-3m4 3 1-3"/></svg></span>
+  <span class="brand-name">{{ text "brand_zh" }}<small lang="en">{{ ui.brand | html.escape }}</small></span>
+{{~ end ~}}
+{{~ func search_box ~}}
+  <label class="search-box js-only">
+    <span class="sr-only">{{ text "search_label" }}</span>
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+    <input type="search" data-search placeholder="{{ ui.search_hint | html.escape }}" spellcheck="false" autocomplete="off"><kbd aria-hidden="true">/</kbd>
+  </label>
+{{~ end ~}}
+{{~ func segment(kind) ~}}
+  <div class="segment" data-control="{{ kind }}" role="group" data-aria="{{ kind }}" aria-label="{{ ui.aria[kind] | html.escape }}">
+    {{~ for option in (object.keys ui[kind]) ~}}
+    <button type="button" data-option="{{ kind }}" value="{{ option }}" aria-pressed="false">{{ localized ui[kind][option] hant[kind][option] }}</button>
+    {{~ end ~}}
+  </div>
+{{~ end ~}}
+{{~ func nav_link(g, label, alt) ~}}
+  <a href="#{{ g.id }}" class="nav-link"{{ if g.year }} data-season-name="{{ g.label | html.escape }}" title="{{ g.label | html.escape }} · {{ g.entries.size }} {{ ui.hits | html.escape }}"{{ end }}><span>{{ localized label alt }}</span><small>{{ g.entries.size }}</small></a>
+{{~ end ~}}
+{{~ func external(key, class_name) ~}}
+  <a class="{{ class_name }}" href="{{ ui.links[key].url | html.escape }}" target="_blank" rel="noopener noreferrer">{{ localized ui.links[key].label hant.links[key].label }}</a>
+{{~ end ~}}
+{{~ func readme_link(launch) ~}}
+  {{~ if launch ~}}
+    <span class="guide-launch"><a class="sc" data-guide-open href="{{ ui.links.readme.url | html.escape }}" target="_blank" rel="noopener noreferrer">{{ ui.guide_title | html.escape }}</a><a class="tc" data-guide-open href="{{ hant.links.readme.url | html.escape }}" target="_blank" rel="noopener noreferrer">{{ hant.guide_title | html.escape }}</a></span>
+  {{~ else ~}}
+    <a class="sc" href="{{ ui.links.readme.url | html.escape }}" target="_blank" rel="noopener noreferrer">{{ ui.links.readme.label | html.escape }}</a><a class="tc" href="{{ hant.links.readme.url | html.escape }}" target="_blank" rel="noopener noreferrer">{{ hant.links.readme.label | html.escape }}</a>
+  {{~ end ~}}
+{{~ end ~}}
+<a class="skip" href="#catalog">{{ text "skip" }}</a>
+<header class="mobile-head" id="mobile-head">
+  <div class="head-line"><div class="brand">{{ identity }}</div><div class="preferences js-only">{{ segment "lang" }}{{ segment "theme" }}</div></div>
+  <div class="head-line js-only">{{ search_box }}<button type="button" class="open-drawer" aria-controls="sidebar" aria-expanded="false">{{ text "filters" }} <span data-active-count hidden></span></button></div>
+</header>
+<aside class="sidebar" id="sidebar" aria-labelledby="nav-title" tabindex="-1">
+  <div class="brand sidebar-brand">{{ identity }}<button class="close-drawer js-only" type="button" data-aria="close" aria-label="{{ ui.close }}">×</button></div>
+  <div class="sidebar-search">{{ search_box }}</div>
+  <section class="filter-panel js-only" aria-labelledby="status-heading">
+    <h2 id="status-heading">{{ text "status_heading" }}</h2>
+    {{ segment "group" }}
+    <button type="button" class="status-toggle" data-show-status aria-controls="status-options" aria-expanded="false">{{ text "status_detail" }} <span aria-hidden="true">▾</span></button>
+    <div class="fine-options" id="status-options" role="group" aria-label="{{ ui.status_detail }}" data-aria="status_detail" hidden>
+      {{~ for key in (object.keys ui.status) ~}}
+      {{~ state = ui.status[key] ~}}
+      <button type="button" data-option="status" data-status-group="{{ state.group }}" value="{{ key | html.escape }}" hidden aria-pressed="false"{{ if state.note }} data-note="{{ key | html.escape }}" title="{{ state.note | html.escape }}"{{ end }}>{{ localized state.label hant.status[key].label }}</button>
+      {{~ end ~}}
+    </div>
+    <div class="facet-options">{{ segment "sub" }}{{ segment "language" }}{{ segment "production" }}</div>
+    <div class="fine-options partners" data-partners role="group" data-aria="partner" aria-label="{{ ui.aria.partner }}" hidden></div>
+  </section>
+  <nav class="group-nav" aria-labelledby="nav-title">
+    <h2 id="nav-title">{{ text "nav" }}</h2>
+    {{~ for family in ui.navigation_order ~}}
+    <div class="nav-family">
+      <h3>{{ localized ui.navigation[family].label hant.navigation[family].label }}</h3>
+      {{~ if family == "tv" ~}}
+      {{~ for year in years ~}}
+        <div class="year-links" role="group" aria-label="{{ year }} {{ ui.year }}"><strong>{{ year }}</strong>
+        {{~ for g in groups ~}}{{~ if g.year == year ~}}{{ nav_link g g.short g.short }}{{~ end ~}}{{~ end ~}}
+        </div>
+      {{~ end ~}}
+      {{~ end ~}}
+      {{~ for g in groups ~}}{{~ if g.family == family && !g.year ~}}{{ nav_link g g.label g.alt }}{{~ end ~}}{{~ end ~}}
+    </div>
+    {{~ end ~}}
+  </nav>
+</aside>
+<div class="backdrop" hidden></div>
+<main id="catalog" tabindex="-1">
+  <header class="masthead">
+    <h1>{{ text "heading" }}</h1>
+    <div class="quick-links">
+      {{ external "storage" "storage-link" }}
+      {{ external "issues" "quick-link" }}
+      {{ external "form" "quick-link" }}
+      {{ readme_link true }}
+    </div>
+  </header>
+  <div class="toolbar">
+    <output class="results" aria-live="polite"><b data-result-count>{{ total }}</b> {{ text "hits" }}</output>
+    <div class="active-filters js-only" data-chips></div>
+    <button type="button" class="reset" data-reset hidden>{{ text "reset" }}</button>
+    <div class="preferences js-only">{{ segment "density" }}{{ segment "lang" }}{{ segment "theme" }}</div>
+  </div>
+  <p class="empty" data-empty hidden>{{ text "empty" }}</p>
+  {{~ for family in ui.navigation_order ~}}
+  <section class="family" data-family="{{ family }}">
+    <h2>{{ localized ui.navigation[family].label hant.navigation[family].label }}</h2>
+    {{~ for g in groups ~}}{{~ if g.family == family ~}}{{ include "catalog-group.sbn-html" }}{{~ end ~}}{{~ end ~}}
+  </section>
+  {{~ end ~}}
+  <footer>
+    <a class="copyright" href="{{ ui.links.license.url | html.escape }}" target="_blank" rel="noopener noreferrer">{{ text "copyright" }}</a>
+    {{ readme_link true }}
+  </footer>
+</main>
+{{ include "catalog-guide.sbn-html" }}
+<script type="application/json" id="locales">{"zh-Hans":{{ client_locale ui | object.to_json }},"zh-Hant":{{ client_locale hant | object.to_json }}}</script>

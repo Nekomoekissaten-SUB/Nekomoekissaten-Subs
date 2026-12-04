@@ -1,0 +1,81 @@
+[[project]]
+title = "平凡职业成就世界最强"
+title_ja = "ありふれた職業で世界最強"
+title_en = "Arifureta Shokugyou de Sekai Saikyou"
+status = "BD ver. Done"
+episodes = 16
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Arifureta"
+
+[[project]]
+title = "女高中生的浪费青春 / 女高中生的无用日常 / 女高中生无所事事"
+title_ja = "女子高生の無駄づかい"
+title_en = "Joshikousei no Mudazukai"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Joshikousei_no_Mudazukai"
+
+[[project]]
+title = "你遭难了吗？"
+title_ja = " ソウナンですか？"
+title_en = "Sounan Desu ka?"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Sounan_desu_ka"
+
+[[project]]
+title = "只要长得可爱，即使是变态你也喜欢吗？"
+title_ja = "可愛ければ変態でも好きになってくれますか？"
+title_en = "Kawaikereba Hentai demo Suki ni Natte Kuremasu ka? / Hensuki"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Hensuki"
+
+[[project]]
+title = "拳愿阿修罗"
+title_ja = "ケンガンアシュラ"
+title_en = "Kengan Ashura"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Kengan-Ashura"
+extra = "JPCH"
+
+[[project]]
+title = "魔术学姐"
+title_ja = "手品先輩"
+title_en = "Tejina-senpai"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/TejinaSenpai"
+
+[[project]]
+title = "骚动时节的少女们啊"
+title_ja = "荒ぶる季節の乙女どもよ。"
+title_en = "Araburu Kisetsu no Otome-domo yo."
+status = "Dead"
+episodes = 12
+extra = "JPCH"
+
+[[project]]
+title = "街角魔族"
+title_ja = "まちカドまぞく"
+title_en = "Machikado Mazoku"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Machikado"
+collaborator = "Airota"
+
+[[project]]
+title = "COP CRAFT"
+title_ja = "コップクラフト"
+title_en = "COP CRAFT"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/COP_CRAFT"
+
+[[project]]
+title = "少女小短剧 All Starlight"
+title_ja = "少女☆寸劇 オールスタァライト"
+title_en = "Shoujo Conto All Starlight"
+status = "BD ver. Done"
+episodes = 26
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Starlight"

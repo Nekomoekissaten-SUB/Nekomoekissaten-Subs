@@ -1,0 +1,71 @@
+[[project]]
+title = "终将成为你 / 終將成為妳"
+title_ja = "やがて君になる"
+title_en = "Yagate Kimi ni Naru"
+status = "BD ver. Done"
+episodes = 13
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Yagate_Kimi_ni_Naru"
+collaborator = "Airota"
+
+[[project]]
+title = "青春笨蛋少年不做兔女郎学姐的梦"
+title_ja = "青春ブタ野郎はバニーガール先輩の夢を見ない"
+title_en = "Seishun Buta Yarou wa Bunny Girl Senpai no Yume wo Minai"
+status = "BD ver. Done"
+episodes = 13
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Ao-buta"
+
+[[project]]
+title = "来自缤纷世界的明日 / 来自多彩世界的明天"
+title_ja = "色づく世界の明日から"
+title_en = "Irozuku Sekai no Ashita kara"
+status = "BD ver. Done"
+episodes = 13
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Iroduku"
+extra = "JPCH"
+
+[[project]]
+title = "月影特工 / 月影少女"
+title_ja = "Release the Spyce"
+title_en = "Release the Spyce"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Release-the-Spyce"
+
+[[project]]
+title = "哥布林杀手"
+title_ja = "ゴブリンスレイヤー"
+title_en = "Goblin Slayer"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Goblin-Slayer"
+
+[[project]]
+title = "我喜欢的是妹妹而不是妹妹 / 我喜欢的妹妹不是妹妹 / 我喜欢的是小说里的你 / 妹非妹"
+title_ja = "俺が好きなのは妹だけど妹じゃない"
+title_en = "Ore ga Suki nano wa Imouto dakedo Imouto ja Nai"
+status = "Web ver. Done"
+episodes = 10
+
+[[project]]
+title = "梅露可物语 ～无气力少年与瓶中少女～"
+title_ja = "メルクストーリア -無気力少年と瓶の中の少女-"
+title_en = "Merc Storia - Mukiryoku Shounen to Bin no Naka no Shoujo"
+status = "Update Done"
+episodes = 12
+
+[[project]]
+title = "末班车后，在胶囊旅馆向上司传递微热的夜晚。"
+title_ja = "終電後､カプセルホテルで、上司に微熱伝わる夜。"
+title_en = "Shuudengo, Capsule Hotel de, Joushi ni Binetsu Tsutawaru Yoru"
+status = "Update Done"
+episodes = 12
+
+[[project]]
+title = "偶像大尸 / 佐贺偶像是传奇"
+title_ja = "ゾンビランドサガ"
+title_en = "Zombieland Saga"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Zombie-Land-Saga"
+extra = "JPCH"

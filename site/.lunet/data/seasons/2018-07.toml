@@ -1,0 +1,47 @@
+[[project]]
+title = "One Room 第2季"
+title_ja = "One Room セカンドシーズン"
+title_en = "One Room S2"
+status = "BD ver. Done"
+episodes = 13
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/One_Room"
+
+[[project]]
+title = "Angolmois～元寇合战记～"
+title_ja = "アンゴルモア 元寇合戦記"
+title_en = "Angolmois - Genkou Kassenki"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Angolmois"
+
+[[project]]
+title = "京都寺町三条商店街的福尔摩斯"
+title_ja = "京都寺町三条のホームズ"
+title_en = "Kyoto Teramachi Sanjou no Holmes"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Kyoto_Teramachi_Sanjou_no_Holmes"
+
+[[project]]
+title = "工作细胞"
+title_ja = "はたらく細胞"
+title_en = "Hataraku Saibou"
+status = "BD ver. Done"
+episodes = 13
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Hataraku_Saibou"
+
+[[project]]
+title = "高分少女"
+title_ja = "ハイスコアガール"
+title_en = "Hi Score Girl"
+status = "In Production"
+episodes = 15
+
+[[project]]
+title = "后街女孩 / 极道偶像"
+title_zh_hant = "後街女孩 / 極道偶像"
+title_ja = "バックストリートガールズ"
+title_en = "Back Street Girls"
+status = "Update Done"
+episodes = 10
+collaborator = "YUI-7"

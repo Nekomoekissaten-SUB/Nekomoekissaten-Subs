@@ -1,0 +1,599 @@
+"""Run against the current Lunet build with `python tests/browser_catalog.py`."""
+
+import json
+import os
+import re
+import threading
+import tomllib
+import unittest
+from collections import Counter
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+
+SITE = Path(__file__).resolve().parents[1] / "site" / ".lunet"
+MULTI_TAG_ROW = '.entry[data-title-hans="超超超超超喜欢你的100个女朋友"]'
+
+
+class StaticFiles(SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+
+class CatalogBrowserTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        output = SITE / "build" / "www"
+        if not (output / "index.html").is_file():
+            raise FileNotFoundError("Build the catalog with Lunet before running browser checks")
+        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(StaticFiles, directory=output))
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        cls.addClassCleanup(server.server_close)
+        cls.addClassCleanup(thread.join, 5)
+        cls.addClassCleanup(server.shutdown)
+        cls.url = f"http://127.0.0.1:{server.server_port}/"
+        playwright = sync_playwright().start()
+        cls.addClassCleanup(playwright.stop)
+        cls.browser = playwright.chromium.launch()
+        cls.addClassCleanup(cls.browser.close)
+        cls.records = []
+        for folder, prefix in (("seasons", "season"), ("categories", "category")):
+            for path in (SITE / "data" / folder).glob("*.toml"):
+                for entry in tomllib.loads(path.read_text(encoding="utf-8"))["project"]:
+                    cls.records.append((f"{prefix}-{path.stem}", entry))
+
+    def open_page(self, width=1440, height=900, javascript=True, query="", motion="reduce",
+                  locale="zh-CN", color_scheme="light", deferred=True, storage=None):
+        context = self.browser.new_context(viewport={"width": width, "height": height}, locale=locale,
+                                           java_script_enabled=javascript, reduced_motion=motion, color_scheme=color_scheme)
+        if storage:
+            context.add_init_script(f"""for (const [key, value] of Object.entries({json.dumps(storage)}))
+              if (!localStorage.getItem('catalog-' + key)) localStorage.setItem('catalog-' + key, value);""")
+        if not deferred:
+            context.route("**/catalog.js", lambda route: route.fulfill(body=""))
+        self.addCleanup(context.close)
+        page = context.new_page()
+        page.set_default_timeout(4000)
+        errors, remote = [], []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on("request", lambda r: remote.append(r.url) if not r.url.startswith(self.url) else None)
+        self.addCleanup(self.assertEqual, errors, [], "JavaScript errors")
+        self.addCleanup(self.assertEqual, remote, [], "Remote asset requests")
+        page.goto(self.url + query)
+        if javascript and deferred:
+            expect(page.locator("html")).to_have_class(re.compile(r"\benhanced\b"))
+        return page
+
+    def choose(self, page, key, value):
+        page.locator(f'[data-option="{key}"][value={json.dumps(value)}]:visible').click()
+
+    def assert_results(self, page, predicate):
+        expected = Counter(group for group, entry in self.records if predicate(entry))
+        count = sum(expected.values())
+        expect(page.locator("[data-result-count]")).to_have_text(str(count))
+        self.assertEqual(page.locator(".entry:visible").count(), count)
+        self.assertEqual(page.locator(".catalog-group:visible").count(), len(expected))
+        actual = page.locator(".nav-link").evaluate_all("links => links.map(a => [a.hash.slice(1), Number(a.querySelector('small').textContent)])")
+        self.assertEqual(dict(actual), {group: expected[group] for group, _ in self.records})
+        self.assertEqual(page.locator('.nav-link[aria-disabled="true"]').count(), len(actual) - len(expected))
+
+    def test_combined_facets_chips_url_and_localization(self):
+        page = self.open_page(query="?source=shared")
+        self.assert_results(page, lambda e: True)
+        self.choose(page, "group", "done")
+        self.choose(page, "status", "BD ver. Done")
+        expect(page.locator('.chip[data-remove="group"]')).to_have_count(0)
+        self.choose(page, "sub", "yes")
+        self.choose(page, "language", "bilingual")
+        self.choose(page, "production", "joint")
+        self.choose(page, "partner", "Airota")
+        search = page.locator("[data-search]:visible")
+        search.fill("ＡＩＲＯＴＡ")
+
+        def match(entry):
+            return (entry["status"] == "BD ver. Done" and entry.get("extra") == "JPCH"
+                    and entry.get("collaborator") == "Airota" and entry.get("subtitle_url"))
+
+        self.assert_results(page, match)
+        shared = page.url
+        self.assertEqual(parse_qs(urlsplit(shared).query)["source"], ["shared"])
+        self.choose(page, "lang", "zh-Hant")
+        self.assertEqual(page.url, shared)
+        self.assert_results(page, match)
+        expect(page.locator(".group-nav")).to_contain_text("動畫電影 / OVA", use_inner_text=True)
+        expect(page.locator(".entry:visible .state").first).to_have_text("已完成 BD 合集")
+        expect(page.locator(".entry:visible .title").filter(has_text="魔法少女奈")).to_contain_text("奈葉", use_inner_text=True)
+        expect(page.locator("[data-control=language]")).to_have_attribute("aria-label", "字幕語言")
+        page.reload()
+        expect(search).to_have_value("ＡＩＲＯＴＡ")
+        self.assert_results(page, match)
+        expect(page.locator("html")).to_have_attribute("lang", "zh-Hant")
+        page.locator('.chip[data-remove="production"]').click()
+        self.assertNotIn("partner", parse_qs(urlsplit(page.url).query))
+        page.locator('.chip[data-remove="q"]').click()
+        self.assert_results(page, lambda e: e["status"] == "BD ver. Done" and e.get("extra") == "JPCH" and e.get("subtitle_url"))
+        page.locator("[data-reset]").click()
+        self.assert_results(page, lambda e: True)
+        self.assertEqual(parse_qs(urlsplit(page.url).query), {"source": ["shared"]})
+
+    def test_fine_statuses_language_link_and_partner_choices(self):
+        page = self.open_page()
+        toggle = page.locator("[data-show-status]")
+        options = page.locator("#status-options")
+        expect(toggle).to_have_attribute("aria-expanded", "false")
+        expect(options).to_be_hidden()
+        self.choose(page, "group", "done")
+        expect(toggle).to_be_hidden()
+        self.assertEqual(options.locator("button:visible").evaluate_all("buttons => buttons.map(button => button.value)"),
+                         ["Update Done", "Web ver. Done", "BD ver. Done"])
+        self.choose(page, "status", "Update Done")
+        expect(page.locator('.chip[data-remove="group"]')).to_have_count(0)
+        page.locator('.chip[data-remove="status"]').click()
+        expect(page.locator('.chip[data-remove="group"]')).to_have_text("已完成 ×")
+        self.assert_results(page, lambda e: e["status"] in {"Update Done", "Web ver. Done", "BD ver. Done"})
+        self.choose(page, "status", "Update Done")
+        self.choose(page, "group", "plan")
+        expect(options.locator("button:visible")).to_have_count(2)
+        self.assert_results(page, lambda e: e["status"] in {"ToDo", "Maybe"})
+        self.choose(page, "group", "all")
+        expect(options).to_be_hidden()
+        toggle.click()
+        expect(toggle).to_have_attribute("aria-expanded", "true")
+        for status in ("ToDo", "Maybe", "Sync Update", "In Production", "Update Done", "Web ver. Done", "BD ver. Done", "Maybe Dead", "Dead"):
+            with self.subTest(status=status):
+                self.choose(page, "status", status)
+                self.assert_results(page, lambda e: e["status"] == status)
+                self.choose(page, "status", status)
+        self.choose(page, "status", "Update Done")
+        self.choose(page, "status", "Dead")
+        expect(page.locator('[data-control="sub"] button')).to_have_text(["全部", "外挂字幕", "暂未公开"], use_inner_text=True)
+        self.choose(page, "sub", "no")
+        self.choose(page, "lang", "zh-Hant")
+        expect(page.locator('[data-control="sub"] button')).to_have_text(["全部", "外掛字幕", "暫未公開"], use_inner_text=True)
+        self.choose(page, "language", "chinese")
+        self.choose(page, "production", "joint")
+        self.choose(page, "partner", "Airota")
+        self.choose(page, "partner", "PCSUB")
+        self.assert_results(page, lambda e: e["status"] in {"Dead", "Update Done"} and not e.get("extra")
+                            and not e.get("subtitle_url") and e.get("collaborator") in {"Airota", "PCSUB"})
+        page.locator("[data-reset]").click()
+        self.choose(page, "production", "solo")
+        self.assert_results(page, lambda e: "collaborator" not in e)
+        expect(page.locator('[data-note="Web ver. Done"]').first).to_have_attribute("title", "也可能是 TV 合集")
+
+    def test_multiline_deduplicates_names_and_only_expands_clipped_rows(self):
+        page = self.open_page(storage={"density": "double"})
+        expect(page.locator("html")).to_have_attribute("data-density", "multi")
+        self.assertEqual(page.evaluate("localStorage.getItem('catalog-density')"), "multi")
+        expect(page.get_by_role("button", name="多行")).to_have_attribute("aria-pressed", "true")
+        urahara = page.locator('.entry[data-title-hans="URAHARA"]')
+        slow_start = page.locator('.entry[data-title-hans="Slow Start"]')
+        liar_game = page.locator(".entry").filter(has=page.get_by_text("LIAR GAME", exact=True))
+        frieren = page.locator('.entry[data-title-hans="葬送的芙莉莲"]')
+        expect(urahara.locator(".alias")).to_have_count(0)
+        expect(urahara.locator(".expand-toggle")).to_be_hidden()
+        expect(slow_start.locator(".alias")).to_have_text(["スロウスタート"])
+        expect(liar_game.locator(".alias")).to_have_text(["LIAR GAME"])
+        expect(frieren.locator(".alias")).to_have_text(["葬送のフリーレン", "Sousou no Frieren"])
+        expect(frieren.locator(".expand-toggle")).to_be_hidden()
+        boxes = [frieren.locator(selector).bounding_box() for selector in (".title", ".alias-ja", ".alias-en")]
+        self.assertLessEqual(boxes[0]["y"] + boxes[0]["height"], boxes[1]["y"] + 1)
+        self.assertLessEqual(boxes[1]["y"] + boxes[1]["height"], boxes[2]["y"] + 1)
+        self.choose(page, "density", "single")
+        expect(frieren.locator(".expand-toggle")).to_be_visible()
+        expect(frieren.locator(".alias-ja")).to_be_hidden()
+        expect(urahara.locator(".expand-toggle")).to_be_hidden()
+        self.choose(page, "density", "multi")
+        expect(frieren.locator(".expand-toggle")).to_be_hidden()
+        page.set_viewport_size({"width": 320, "height": 740})
+        search = page.locator("[data-search]:visible")
+        search.fill("Josee、老虎和鱼")
+        row = page.locator('#category-live-action .entry[data-title-hans="Josee、老虎和鱼"]')
+        clipped = row.locator(".alias-en")
+        expect(row).to_be_visible()
+        self.assertTrue(clipped.evaluate("el => el.scrollWidth > el.clientWidth"))
+        toggle = row.get_by_role("button", name="Josee、老虎和鱼", exact=True)
+        expect(toggle).to_be_visible()
+        expect(toggle).to_have_attribute("aria-expanded", "false")
+        toggle.click()
+        expect(toggle).to_have_attribute("aria-expanded", "true")
+        self.assertFalse(clipped.evaluate("el => el.scrollWidth > el.clientWidth"))
+        toggle.press("Enter")
+        expect(toggle).to_have_attribute("aria-expanded", "false")
+        page.set_viewport_size({"width": 1440, "height": 900})
+        expect(row.locator(".expand-toggle")).to_be_hidden()
+
+    def test_title_drag_selects_text_in_both_densities(self):
+        name = "葬送的芙莉莲"
+        for density in ("multi", "single"):
+            with self.subTest(density=density):
+                page = self.open_page(query=f"?q={name}", storage={"density": density})
+                row = page.locator(f'.entry[data-title-hans="{name}"]')
+                aliases = row.locator(".aliases")
+                if density == "multi":
+                    expect(aliases).to_be_visible()
+                else:
+                    expect(aliases).to_be_hidden()
+                title = row.locator(".title-text")
+                title.scroll_into_view_if_needed()
+                start, end, y = title.evaluate("""el => {
+                  const node = el.querySelector('.sc')?.firstChild ?? el.firstChild;
+                  const range = document.createRange();
+                  range.setStart(node, 1);
+                  range.setEnd(node, 5);
+                  const { left, right, top, height } = range.getBoundingClientRect();
+                  return [left + 2, right - 2, top + height / 2];
+                }""")
+                page.mouse.move(start, y)
+                page.mouse.down()
+                page.mouse.move(end, y, steps=8)
+                page.mouse.up()
+                self.assertEqual(page.evaluate("window.getSelection().toString()"), "送的芙莉")
+                expect(row).not_to_have_class(re.compile(r"\bexpanded\b"))
+                if density == "single":
+                    expect(aliases).to_be_hidden()
+
+    def test_title_double_click_selects_text_without_expanding(self):
+        name = "葬送的芙莉莲"
+        page = self.open_page(query=f"?q={name}", storage={"density": "single"})
+        page.clock.install()
+        row = page.locator(f'.entry[data-title-hans="{name}"]')
+        aliases = row.locator(".aliases")
+        expect(aliases).to_be_hidden()
+        row.locator(".title-text").dblclick()
+        page.clock.fast_forward(1000)
+        selection = page.evaluate("window.getSelection().toString()")
+        self.assertTrue(selection, "Double-click did not select title text")
+        self.assertIn(selection, name)
+        expect(aliases).to_be_hidden()
+
+    def test_density_search_and_title_expansion(self):
+        page = self.open_page()
+        rows_in_view = """() => [...document.querySelectorAll('.entry')].filter(row => {
+          const r = row.getBoundingClientRect(); return r.height && r.top >= 0 && r.bottom <= innerHeight;
+        }).length"""
+        multi_count = page.evaluate(rows_in_view)
+        self.choose(page, "density", "single")
+        single_count = page.evaluate(rows_in_view)
+        self.assertGreaterEqual(single_count, 20)
+        self.assertGreater(single_count, multi_count)
+        page.keyboard.press("/")
+        search = page.locator("[data-search]:visible")
+        expect(search).to_be_focused()
+        search.fill("Butai Yagate")
+        row = page.locator(".entry:visible")
+        expect(row).to_have_count(1)
+        expect(row.locator(".aliases")).to_be_visible()
+        expect(row.locator(".aliases [lang=en]")).to_contain_text("Butai Yagate")
+        search.fill("舞台「やがて君になる」")
+        expect(row.locator(".aliases [lang=ja]")).to_be_visible()
+        search.fill("乾物妹")
+        expect(row).to_have_count(1)
+        expect(row.locator(".title")).to_contain_text("干物妹", use_inner_text=True)
+        expect(row.locator(".aliases")).to_be_hidden()
+        row.locator(".title-text").click()
+        expect(row.locator(".expand-toggle")).to_have_attribute("aria-expanded", "true")
+        expect(row.locator(".aliases")).to_be_visible()
+        self.choose(page, "lang", "zh-Hant")
+        expect(row.locator(".title")).to_contain_text("乾物妹", use_inner_text=True)
+        search.fill("薬屋のひとりごと 3期")
+        expect(row.locator(".title")).to_contain_text("薬屋のひとりごと 3期 クール1", use_inner_text=True)
+        search.fill("!no matching project!")
+        expect(page.locator("[data-empty]")).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(search).to_have_value("")
+        self.assert_results(page, lambda e: True)
+        page.reload()
+        expect(page.locator("html")).to_have_attribute("data-density", "single")
+
+    def test_browser_language_and_url_override_at_first_paint(self):
+        for locale, query, storage, expected in (
+            ("zh-TW", "", None, "zh-Hant"),
+            ("zh-HK", "?lang=invalid", None, "zh-Hant"),
+            ("zh-TW", "?lang=zh-Hans", {"lang": "zh-Hant"}, "zh-Hans"),
+            ("zh-TW", "", {"lang": "zh-Hans"}, "zh-Hans"),
+            ("en-US", "?lang=zh-Hant", None, "zh-Hant"),
+            ("en-US", "", None, "zh-Hans"),
+        ):
+            with self.subTest(locale=locale, query=query, storage=storage):
+                page = self.open_page(query=query, locale=locale, storage=storage, deferred=False)
+                heading = "字幕項目目錄" if expected == "zh-Hant" else "字幕项目目录"
+                expect(page.locator("html")).to_have_attribute("lang", expected)
+                expect(page.locator("h1")).to_have_text(heading, use_inner_text=True)
+                self.assertTrue(page.title().startswith(heading))
+                page.close()
+
+    def test_no_javascript_mobile_toolbar_does_not_stick(self):
+        page = self.open_page(375, 812, javascript=False)
+        toolbar = page.locator(".toolbar")
+        expect(toolbar).not_to_have_css("position", "sticky")
+        page.locator('a[href="#season-2026-07"]').click()
+        expect(page.locator("#season-2026-07 h3")).to_be_in_viewport()
+        expect(toolbar).not_to_be_in_viewport()
+
+    def test_theme_language_and_density_before_deferred_script(self):
+        page = self.open_page()
+        root = page.locator("html")
+        page.emulate_media(color_scheme="dark")
+        expect(root).to_have_attribute("data-theme", "dark")
+        self.choose(page, "theme", "light")
+        expect(root).to_have_css("background-color", "rgb(246, 242, 236)")
+        self.choose(page, "theme", "dark")
+        page.emulate_media(color_scheme="light")
+        expect(root).to_have_css("background-color", "rgb(20, 17, 15)")
+        self.choose(page, "lang", "zh-Hant")
+        self.choose(page, "density", "single")
+        page.route("**/catalog.js", lambda route: route.fulfill(body=""))
+        page.reload()
+        expect(root).to_have_attribute("data-theme", "dark")
+        expect(root).to_have_attribute("data-density", "single")
+        expect(page.locator("h1")).to_have_text("字幕項目目錄", use_inner_text=True)
+        page.unroute("**/catalog.js")
+        page.reload()
+        self.choose(page, "theme", "auto")
+        expect(root).to_have_attribute("data-theme", "light")
+        page.emulate_media(color_scheme="dark")
+        expect(root).to_have_attribute("data-theme", "dark")
+
+    def test_desktop_navigation_and_links(self):
+        page = self.open_page(motion="no-preference")
+        self.assertEqual(page.locator(".sidebar").bounding_box()["width"], 280)
+        expect(page.locator(".nav-family h3")).to_have_text(["动画 TV", "动画电影 / OVA", "其他"], use_inner_text=True)
+        expect(page.locator(".year-links:visible strong")).to_have_text([str(year) for year in range(2026, 2016, -1)])
+        october = page.locator('.nav-link[href="#season-2026-10"]')
+        expect(october.locator("span")).to_have_text("10月")
+        expect(october.locator("small")).to_have_css("border-radius", "999px")
+        expect(october).to_have_attribute("title", re.compile(r"^2026 年 10 月 · \d+ 条作品$"))
+        targets = page.locator(".nav-link").evaluate_all("links => links.map(a => a.hash.slice(1))")
+        self.assertEqual(targets, page.locator(".catalog-group").evaluate_all("groups => groups.map(g => g.id)"))
+        self.assertEqual(targets[-6:], ["category-tv-old", "category-movie", "category-ova-tv", "category-ova-original",
+                                       "category-live-action", "category-stage"])
+        link = page.locator('.nav-link[href="#season-2017-01"]')
+        # Capture the state synchronously after activation to distinguish an instant jump from a smooth scroll.
+        y, current, animation = link.evaluate("""a => {
+          a.click();
+          const target = document.querySelector(a.hash);
+          return [target.getBoundingClientRect().top, a.getAttribute('aria-current'),
+                  getComputedStyle(target.querySelector('h3')).animationDuration];
+        }""")
+        self.assertEqual(current, "location")
+        self.assertAlmostEqual(y, page.locator(".toolbar").bounding_box()["height"] + 6, delta=1)
+        self.assertEqual(animation, "0.9s")
+        expect(page.locator("#season-2017-01")).to_be_focused()
+        page.emulate_media(reduced_motion="reduce")
+        page.locator('.nav-link[href="#category-ova-tv"]').click()
+        expect(page.locator("#category-ova-tv h3")).to_have_css("animation-name", "none")
+        expect(page.locator('.nav-link[href="#category-ova-tv"]')).to_have_attribute("aria-current", "location")
+        page.locator("#category-stage").evaluate("g => g.scrollIntoView()")
+        expect(page.locator('.nav-link[href="#category-stage"]')).to_have_attribute("aria-current", "location")
+
+    def test_external_links_have_plain_labels(self):
+        page = self.open_page()
+        expect(page.locator(".quick-links a:visible")).to_have_text(
+            ["字幕存储库", "问题反馈", "反馈表单", "注意事项"], use_inner_text=True)
+        self.assertFalse(page.locator("body").evaluate("body => body.textContent.includes('↗')"),
+                         "The catalog contains an external-link arrow")
+        self.assertTrue(page.locator('a[href^="http"]').evaluate_all("""links => links.every(a =>
+            a.target === '_blank' && a.relList.contains('noopener') && a.relList.contains('noreferrer'))"""))
+
+    def test_japanese_alias_font_stack(self):
+        page = self.open_page()
+        font_family = page.locator(".alias[lang=ja]").first.evaluate("el => getComputedStyle(el).fontFamily")
+        self.assertEqual([font.strip(" '\"") for font in font_family.split(",")], [
+            "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Meiryo", "Yu Gothic Medium", "Yu Gothic",
+            "Noto Sans CJK JP", "sans-serif",
+        ])
+
+    def test_desktop_catalog_columns(self):
+        page = self.open_page()
+        group = page.locator("#season-2023-10")
+        labels = group.locator(".column-labels > span")
+        expect(labels).to_have_text(["片名", "集数", "标签", "状态", "字幕"], use_inner_text=True)
+        row = group.locator(MULTI_TAG_ROW)
+        expect(row.locator(".episodes")).to_have_text("13 集")
+        expect(row.locator(".tags > span")).to_have_text(["中日双语", "合作 · Airota"], use_inner_text=True)
+        expect(row.locator(".no-subtitle")).to_have_attribute("aria-hidden", "true")
+        for selector in (".episodes .empty-cell", ".tags .empty-cell"):
+            placeholder = page.locator(selector).first
+            expect(placeholder).to_have_text("—")
+            expect(placeholder).to_have_attribute("aria-hidden", "true")
+
+        # Measure the label text rather than the grid item, which can stretch across the column.
+        headers = labels.evaluate_all("""labels => labels.map(label => {
+          const range = document.createRange();
+          range.selectNodeContents(label);
+          const { left, width } = range.getBoundingClientRect();
+          return [left, left + width / 2];
+        })""")
+        self.assertAlmostEqual(row.locator(".title").bounding_box()["x"], headers[0][0], delta=1)
+        for index, cell in enumerate([
+            row.locator(".episodes"), row.locator(".tags"), row.locator(".state"), row.locator(".no-subtitle"),
+        ], start=1):
+            bounds = cell.bounding_box()
+            self.assertAlmostEqual(bounds["x"] + bounds["width"] / 2, headers[index][1], delta=1)
+        link = group.locator(".subtitle").first.bounding_box()
+        self.assertAlmostEqual(link["x"] + link["width"] / 2, headers[4][1], delta=1)
+
+        bilingual, collaborator = [tag.bounding_box() for tag in row.locator(".tags > span").all()]
+        self.assertAlmostEqual(bilingual["y"], collaborator["y"], delta=1)
+        self.assertAlmostEqual(bilingual["height"], collaborator["height"], delta=1)
+        self.choose(page, "lang", "zh-Hant")
+        expect(labels).to_have_text(["片名", "集數", "標籤", "狀態", "字幕"], use_inner_text=True)
+
+    def test_mobile_catalog_metadata(self):
+        for width, height in ((375, 812), (320, 740)):
+            with self.subTest(width=width):
+                page = self.open_page(width, height)
+                row = page.locator(MULTI_TAG_ROW)
+                expect(row.locator(".episodes")).to_be_visible()
+                expect(row.locator(".tags")).to_be_visible()
+                expect(page.locator(".meta .empty-cell:visible")).to_have_count(0)
+                expect(page.locator(".meta:visible:not(:has(.ep-value, .fact-extra, .fact-collab))")).to_have_count(0)
+                overlaps = page.locator(".entry").evaluate_all("""rows => rows.filter(row => {
+                  const episodes = row.querySelector('.episodes').getBoundingClientRect();
+                  const tags = row.querySelector('.tags').getBoundingClientRect();
+                  return episodes.width && tags.width && episodes.right > tags.left + 1 &&
+                    tags.right > episodes.left + 1 && episodes.bottom > tags.top + 1 && tags.bottom > episodes.top + 1;
+                }).map(row => row.dataset.titleHans)""")
+                self.assertEqual(overlaps, [])
+                self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                page.close()
+
+    def test_mobile_metadata_wraps_with_long_collaborator(self):
+        page = self.open_page(width=320, height=740)
+        row = page.locator(MULTI_TAG_ROW)
+        row.locator(".fact-collab").evaluate("el => el.textContent += 'LongCollaboratorName'.repeat(8)")
+        episodes = row.locator(".episodes").bounding_box()
+        tags = row.locator(".tags").bounding_box()
+        self.assertLessEqual(episodes["y"] + episodes["height"], tags["y"])
+        self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 320)
+
+    def test_mobile_and_tablet_drawer(self):
+        for width, height in ((375, 812), (320, 740), (768, 1024)):
+            with self.subTest(width=width):
+                page = self.open_page(width, height, motion="no-preference" if width == 375 else "reduce")
+                expect(page.locator(".mobile-head")).to_have_css("position", "sticky")
+                expect(page.locator(".toolbar")).not_to_have_css("position", "sticky")
+                expect(page.locator(".quick-links a:visible")).to_have_count(4)
+                sidebar, opener = page.locator("#sidebar"), page.locator(".open-drawer")
+                self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                expect(sidebar).to_be_hidden()
+                opener.click()
+                expect(sidebar).to_have_attribute("aria-modal", "true")
+                expect(page.locator(".close-drawer")).to_be_focused()
+                october = sidebar.locator('a[href="#season-2020-10"]')
+                expect(october.locator("small")).to_have_text("24")
+                self.assertTrue(october.evaluate("""a => {
+                    const cell = a.getBoundingClientRect();
+                    const month = a.querySelector('span').getBoundingClientRect();
+                    const count = a.querySelector('small').getBoundingClientRect();
+                    return month.x >= cell.x && month.right < count.x && count.right <= cell.right &&
+                           count.top < month.bottom && count.bottom > month.top;
+                }"""))
+                page.keyboard.press("Shift+Tab")
+                expect(sidebar.locator("a").last).to_be_focused()
+                page.keyboard.press("Tab")
+                expect(page.locator(".close-drawer")).to_be_focused()
+                self.choose(page, "sub", "yes")
+                page.keyboard.press("Escape")
+                expect(opener).to_be_focused()
+                expect(opener.locator("[data-active-count]")).to_have_text("1")
+                self.choose(page, "lang", "zh-Hant")
+                self.assert_results(page, lambda e: e.get("subtitle_url"))
+                opener.click()
+                sidebar.locator('a[href="#category-movie"]').click()
+                expect(sidebar).to_be_hidden()
+                expect(page.locator("#category-movie")).to_be_focused()
+                expect(page.locator("#category-movie")).to_be_in_viewport()
+                self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                page.close()
+
+    def test_no_javascript_catalog_and_anchors(self):
+        for width, height in ((1440, 900), (375, 812), (320, 740)):
+            with self.subTest(width=width):
+                page = self.open_page(width, height, javascript=False, color_scheme="dark")
+                expect(page.locator("html")).to_have_css("background-color", "rgb(20, 17, 15)")
+                expect(page.locator(".entry:visible")).to_have_count(len(self.records))
+                expect(page.locator(".filter-panel")).to_be_hidden()
+                expect(page.locator("#catalog-guide")).to_be_hidden()
+                for link in page.locator("[data-guide-open]:visible").all():
+                    expect(link).to_have_attribute("href", re.compile(r"^https://github\.com/.*#注意事项$"))
+                    expect(link).not_to_have_attribute("aria-haspopup", "dialog")
+                expect(page.locator(".nav-link:visible")).to_have_count(len({group for group, _ in self.records}))
+                page.locator('a[href="#category-live-action"]').click()
+                expect(page.locator("#category-live-action h3")).to_be_in_viewport()
+                self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                page.close()
+        fallback = self.open_page(query="?lang=zh-Hant", deferred=False)
+        expect(fallback.locator(".quick-links [data-guide-open]:visible")).to_have_attribute(
+            "href", re.compile(r"README_ZH-HANT\.md#注意事項$"))
+
+    def test_guide_opens_from_both_locations_and_restores_focus(self):
+        page = self.open_page(query="?lang=zh-Hans&q=Slow+Start")
+        masthead = page.locator(".quick-links a:visible")
+        expect(page.locator("footer")).to_contain_text("本组字幕基于 CC BY-NC-ND 4.0 协议授权", use_inner_text=True)
+        dialog = page.get_by_role("dialog")
+        expect(dialog).to_be_hidden()
+        masthead.last.click()
+        close = dialog.get_by_role("button", name="关闭", exact=True)
+        expect(dialog).to_have_accessible_name("注意事项")
+        expect(close).to_be_focused()
+        expect(dialog.get_by_role("heading", name="字幕存储说明")).to_be_visible()
+        expect(dialog.locator("tbody tr")).to_have_count(9)
+        packs = dialog.get_by_role("link", name="打包下载")
+        expect(packs).to_have_attribute("href", re.compile(r"/releases/tag/subtitle_pkg$"))
+        dialog.locator('[data-option="lang"][value="zh-Hant"]').click()
+        dialog.locator('[data-option="theme"][value="dark"]').click()
+        expect(dialog).to_have_accessible_name("注意事項")
+        expect(dialog.get_by_role("heading", name="字幕儲存說明")).to_be_visible()
+        expect(dialog.get_by_role("link", name="查看原文")).to_have_attribute("href", re.compile(r"README_ZH-HANT\.md#注意事項$"))
+        expect(dialog).to_have_css("background-color", "rgb(28, 24, 21)")
+        page.keyboard.press("Escape")
+        expect(dialog).to_be_hidden()
+        expect(masthead.last).to_be_focused()
+        expect(page.locator("[data-search]:visible")).to_have_value("Slow Start")
+        page.reload()
+        expect(page.locator("html")).to_have_attribute("lang", "zh-Hant")
+        footer_button = page.locator("footer [data-guide-open]:visible")
+        footer_button.click()
+        expect(dialog).to_be_visible()
+        dialog.get_by_role("button", name="關閉", exact=True).click()
+        expect(dialog).to_be_hidden()
+        expect(footer_button).to_be_focused()
+
+    def test_guide_backdrop_closes_and_restores_focus(self):
+        page = self.open_page()
+        opener = page.locator(".quick-links [data-guide-open]:visible")
+        dialog = page.get_by_role("dialog")
+        opener.click()
+        dialog.locator('[data-option="lang"][value="zh-Hant"]').click()
+        # Click the side border, where the event targets the dialog itself.
+        bounds = dialog.bounding_box()
+        page.mouse.click(bounds["x"] + 0.5, bounds["y"] + bounds["height"] / 2)
+        expect(dialog).to_be_visible()
+        dialog.evaluate("el => el.click()")
+        expect(dialog).to_be_visible()
+
+        page.mouse.click(0, 0)
+        expect(dialog).to_be_hidden()
+        expect(opener).to_be_focused()
+
+    def test_layouts_in_both_languages_and_color_schemes(self):
+        output = os.environ.get("CATALOG_SCREENSHOTS")
+        if output:
+            output = Path(output)
+            output.mkdir(parents=True, exist_ok=True)
+        for width, height, locale, color in (
+            (1440, 900, "zh-CN", "light"), (1440, 900, "zh-CN", "dark"),
+            (1440, 900, "zh-TW", "light"), (1440, 900, "zh-TW", "dark"),
+            (375, 812, "zh-CN", "light"), (320, 740, "zh-TW", "dark"),
+        ):
+            with self.subTest(width=width, locale=locale, color=color):
+                page = self.open_page(width, height, locale=locale, color_scheme=color)
+                root = page.locator("html")
+                expect(root).to_have_attribute("lang", "zh-Hant" if locale == "zh-TW" else "zh-Hans")
+                expect(root).to_have_css("background-color", "rgb(20, 17, 15)" if color == "dark" else "rgb(246, 242, 236)")
+                self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                if output:
+                    page.screenshot(path=output / f"{width}x{height}-{locale}-{color}.png")
+                    if (width, locale, color) == (1440, "zh-CN", "light"):
+                        self.choose(page, "density", "single")
+                        page.screenshot(path=output / "1440x900-single.png")
+                        page.locator("footer").scroll_into_view_if_needed()
+                        page.screenshot(path=output / "1440x900-footer.png")
+                    if width == 320:
+                        page.locator(".open-drawer").click()
+                        page.screenshot(path=output / "320x740-drawer.png")
+                        page.keyboard.press("Escape")
+                        page.locator(".quick-links [data-guide-open]:visible").click()
+                        page.screenshot(path=output / "320x740-guide.png")
+                page.close()
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,75 @@
+[[project]]
+title = "神选 第2部分"
+title_ja = "カミエラビ GOD.app シーズン2"
+title_en = "KamiErabi GOD.app cour2"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/KamiErabi"
+extra = "JPCH"
+
+[[project]]
+title = "青箱"
+title_ja = "アオのハコ"
+title_en = "Ao no Hako / Blue Box"
+status = "Sync Update"
+episodes = 25
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/AonoHako"
+extra = "JPCH"
+
+[[project]]
+title = "超自然武装当哒当"
+title_ja = "ダンダダン"
+title_en = "Dandadan"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Dandadan"
+extra = "JPCH"
+
+[[project]]
+title = "偶像大师 闪耀色彩 2期"
+title_ja = "アイドルマスター シャイニーカラーズ 2nd Season"
+status = "In Production"
+extra = "JPCH"
+
+[[project]]
+title = "冻牌"
+title_ja = "凍牌〜裏レート麻雀闘牌録〜"
+title_en = "Touhai / Tohai"
+status = "Web ver. Done"
+episodes = 25
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Touhai"
+
+[[project]]
+title = "Chi。-关于地球的运动-"
+title_ja = "チ。-地球の運動について-"
+title_en = "Chikyu"
+status = "Update Done"
+episodes = 25
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Chikyu"
+extra = "JPCH"
+
+[[project]]
+title = "乱马 1/2 (2024)"
+title_ja = "らんま 1/2（2024）"
+status = "Update Done"
+
+[[project]]
+title = "LoveLive! 超级明星!! 3期"
+title_ja = "ラブライブ！スーパースター!! 3期"
+title_en = "LoveLive! Superstar!! S3"
+status = "In Production"
+extra = "JPCH"
+
+[[project]]
+title = "妻子变成小学生"
+title_ja = "妻、小学生になる"
+title_en = "Tsuma, Shougakusei ni Naru"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Tsumasho"
+extra = "JPCH"
+
+[[project]]
+title = "平凡职业成就世界最强 3期"
+title_ja = "ありふれた職業で世界最強 season 3"
+status = "ToDo"

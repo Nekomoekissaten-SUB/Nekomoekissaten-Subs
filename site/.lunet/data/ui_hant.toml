@@ -1,0 +1,160 @@
+brand = "Nekomoe Kissaten"
+brand_zh = "喵萌奶茶屋"
+heading = "字幕項目目錄"
+intro = "按片名、製作狀態與字幕條件查找作品。"
+search_label = "搜尋片名或合作組"
+search_hint = "搜尋片名、合作組…"
+filters = "篩選 / 導覽"
+close = "關閉"
+status_heading = "製作狀態"
+status_detail = "細分狀態"
+nav = "目錄導覽"
+skip = "跳到作品列表"
+hits = "條作品"
+episodes = "集"
+collab = "合作"
+subtitle = "字幕"
+empty = "沒有符合條件的作品"
+reset = "清除篩選"
+remove = "移除"
+guide_title = "注意事項"
+copyright = "本組字幕基於 CC BY-NC-ND 4.0 協議授權"
+year = "年"
+navigation_order = ["tv", "film_ova", "other"]
+
+[aria]
+group = "狀態大類"
+sub = "字幕連結"
+language = "字幕語言"
+production = "譯製方式"
+partner = "合作組"
+density = "列表密度"
+lang = "介面語言"
+theme = "主題"
+
+[group]
+all = "全部"
+done = "已完成"
+ongoing = "進行中"
+plan = "計劃中"
+dead = "已擱置"
+
+[sub]
+all = "全部"
+yes = "外掛字幕"
+no = "暫未公開"
+
+[language]
+all = "全部"
+bilingual = "中日雙語"
+chinese = "簡繁中文"
+
+[production]
+all = "全部"
+solo = "獨立譯製"
+joint = "合作譯製"
+
+[density]
+multi = "多行"
+single = "單行"
+
+[lang]
+zh-Hans = "簡"
+zh-Hant = "繁"
+
+[theme]
+auto = "自動"
+light = "淺"
+dark = "深"
+
+[columns]
+title = "片名"
+episodes = "集數"
+tags = "標籤"
+status = "狀態"
+
+[months]
+01 = "1 月"
+04 = "4 月"
+07 = "7 月"
+10 = "10 月"
+
+[extras]
+JPCH = "中日雙語"
+
+[categories]
+tv-old = "早期 TV"
+ova-tv = "TV 衍生 OVA / ONA"
+ova-original = "原創 OVA"
+movie = "劇場版 / 電影"
+live-action = "真人影視"
+stage = "舞台劇"
+uncategorized = "未分類"
+
+[status]
+"ToDo" = { label = "計劃製作", group = "plan", tone = "plan" }
+"Maybe" = { label = "也許製作", group = "plan", tone = "plan" }
+"Sync Update" = { label = "同步更新", group = "ongoing", tone = "sync" }
+"In Production" = { label = "製作中", group = "ongoing", tone = "ongoing" }
+"Update Done" = { label = "更新完成但未合集", group = "done", tone = "update" }
+"Web ver. Done" = { label = "已完成 Web 合集", group = "done", tone = "done", note = "也可能是 TV 合集" }
+"BD ver. Done" = { label = "已完成 BD 合集", group = "done", tone = "bd", note = "也可能是 DVD 合集" }
+"Maybe Dead" = { label = "也許不會再製作", group = "dead", tone = "dead" }
+"Dead" = { label = "不會繼續製作", group = "dead", tone = "dead" }
+
+[navigation.tv]
+label = "動畫 TV"
+categories = ["tv-old"]
+
+[navigation.film_ova]
+label = "動畫電影 / OVA"
+categories = ["movie", "ova-tv", "ova-original"]
+
+[navigation.other]
+label = "其他"
+categories = ["live-action", "stage", "uncategorized"]
+
+[links]
+storage = { label = "字幕儲存庫", url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage" }
+packages = { label = "打包下載", url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/releases/tag/subtitle_pkg" }
+issues = { label = "問題回報", url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Subs/issues" }
+form = { label = "回報表單", url = "https://forms.gle/PQVM8p8SxvgKUco48" }
+license = { label = "CC BY-NC-ND 4.0", url = "https://creativecommons.org/licenses/by-nc-nd/4.0/" }
+readme = { label = "查看原文", url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Subs/blob/master/README_ZH-HANT.md#注意事項" }
+downgit = { label = "DownGit", url = "https://downgit.github.io/" }
+effects = { label = "subtitle_effect", url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/releases/tag/subtitle_effect" }
+japanese = { label = "subtitle_jpn", url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/releases/tag/subtitle_jpn" }
+
+[guide]
+license_heading = "字幕授權"
+storage_heading = "字幕儲存說明"
+status_heading = "製作狀態說明"
+status_code = "狀態原文"
+status_note = "附註"
+unpackaged = "未打包的字幕可使用以下工具打包下載。"
+feedback = "回報錯誤前，請先檢查問題清單，避免重複回報。"
+storage_intro = "公開字幕上傳至字幕儲存庫，並發布打包版。建議從目錄進入對應作品的儲存目錄，各目錄的 README 提供下載連結。"
+package_types = "合併特效後的成品一般打包發布。特效等大型文字檔和僅含日文字幕的檔案可能分開發布。"
+naming = "打包檔名由以下部分依序以 _ 連接："
+notices = [
+  "合作作品會標註合作字幕組，感謝各合作組。",
+  "本組字幕一般為簡繁中文字幕，中日雙語字幕會另行標註。",
+  "儲存庫內的單日文字幕一般源自放送或配信的日文文字，未針對其他片源調軸，也不保證內容或樣式準確。",
+]
+license_terms = [
+  "可自由轉載，但須保留原始字幕並註明來源。聯合發布須徵得本組同意。",
+  "發布修改版文字字幕（如時間軸或譯法調整）時，須註明來源並附帶原始字幕。發現錯字、錯譯或錯軸時，建議透過 GitHub 回報。",
+  "不得用於商業目的。",
+  "未經同意，不得發布不可逆的文字轉圖像修改版字幕。",
+  "除直接轉載的官方日文字幕或另有聲明外，本組字幕均適用上述協議。如有疑問，請聯絡本組。",
+]
+package_name = [
+  "資料夾名稱。同系列多部或多季度作品可能使用片名或季度縮寫。",
+  "時間軸匹配的發行版本：Web 或 BD，也可能對應 WebRip 或 BDRip。",
+  "字幕語言：簡繁中文為 zho，簡繁日雙語為 JPCH，單簡體為 chs / CHS。",
+  "如有後續修改，可能附加打包時的 commit 或修改日期（YYYYMMDD）。",
+]
+package_exceptions = [
+  "不適合由 Git 管理的大型檔案可能直接打包發布，改動通常記在作品目錄的 README 中。",
+  "僅有 1–4 個檔案時，可能不單獨打包，可直接從儲存目錄下載。",
+]

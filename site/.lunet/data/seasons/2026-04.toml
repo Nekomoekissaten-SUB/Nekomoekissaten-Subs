@@ -1,0 +1,65 @@
+[[project]]
+title = "租借女友 第5季"
+title_ja = "彼女、お借りします 5期"
+status = "ToDo"
+extra = "JPCH"
+
+[[project]]
+title = "上伊那牡丹，醉姿如百合"
+title_ja = "上伊那ぼたん、酔へる姿は百合の花"
+title_en = "Kamiina Botan, Yoeru Sugata wa Yuri no Han"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Kamiina-botan"
+extra = "JPCH"
+
+[[project]]
+title = "杀手青春"
+title_ja = "キルアオ"
+status = "Update Done"
+episodes = 12
+
+[[project]]
+title = "一叠间漫画咖啡屋生活！"
+title_ja = "一畳間まんきつ暮らし！"
+status = "In Production"
+extra = "JPCH"
+
+[[project]]
+title = "春夏秋冬代行者 春之舞"
+title_ja = "春夏秋冬代行者 春の舞"
+status = "In Production"
+extra = "JPCH"
+
+[[project]]
+title = "灰原君的青春二周目"
+title_ja = "灰原くんの強くて青春ニューゲーム"
+status = "In Production"
+extra = "JPCH"
+
+[[project]]
+title = "欺诈游戏 / 诈欺游戏"
+title_ja = "LIAR GAME"
+title_en = "LIAR GAME"
+status = "Web ver. Done"
+episodes = 26
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/LIAR_GAME"
+extra = "JPCH"
+
+[[project]]
+title = "杖与剑的魔剑谭 2期"
+title_ja = "杖と剣のウィストリア Season 2"
+title_en = "Tsue to Tsurugi no Wistoria S2"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Wistoria"
+extra = "JPCH"
+
+[[project]]
+title = "朱音落语 / 落语朱音"
+title_ja = "あかね噺"
+title_en = "Akane-banashi"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Akane-banashi"
+extra = "JPCH"

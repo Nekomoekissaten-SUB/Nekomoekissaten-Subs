@@ -1,0 +1,71 @@
+[[project]]
+title = "恋如雨止 / 爱在雨过天晴时"
+title_ja = "恋は雨上がりのように"
+title_en = "Koi wa Ameagari no You ni"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Koiame"
+
+[[project]]
+title = "轻旅轻营△"
+title_ja = "ゆるキャン△"
+title_en = "Yuru Camp△"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Yurucamp"
+collaborator = "Airota"
+
+[[project]]
+title = "Slow Start"
+title_ja = "スロウスタート"
+title_en = "Slow Start"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Slow_Start"
+
+[[project]]
+title = "小木乃伊到我家 / 木乃伊的饲养方法"
+title_ja = "ミイラの飼い方"
+title_en = "Miira no Kaikata"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Miira_no_Kaikata"
+
+[[project]]
+title = "牙斗兽娘"
+title_ja = "キリングバイツ"
+title_en = "Killing Bites"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Killing-Bites"
+
+[[project]]
+title = "粗点心战争2"
+title_ja = "だがしかし2"
+title_en = "Dagashi Kashi 2"
+status = "Web ver. Done"
+episodes = 12
+
+[[project]]
+title = "爆肝工程师的异世界狂想曲"
+title_ja = "デスマーチからはじまる異世界狂想曲"
+title_en = "Death March kara Hajimaru Isekai Kyousoukyoku"
+status = "Web ver. Done"
+episodes = 12
+
+[[project]]
+title = "妖精森林的小不点"
+title_ja = "ハクメイとミコチ"
+title_en = "Hakumei to Mikochi"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Hakumei-to-Mikochi"
+collaborator = "Airota"
+
+[[project]]
+title = "魔卡少女樱 / 庫洛魔法使 / 百变小樱魔术卡-透明卡牌篇"
+title_ja = "カードキャプターさくら クリアカード編"
+title_en = "Cardcaptor Sakura Clear Card Hen"
+status = "BD ver. Done"
+episodes = 23
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/CC_Sakura"

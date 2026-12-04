@@ -1,0 +1,65 @@
+[[project]]
+title = "URAHARA"
+title_ja = "URAHARA"
+title_en = "URAHARA"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/URAHARA"
+
+[[project]]
+title = "少女终末旅行"
+title_ja = "少女終末旅行"
+title_en = "Shoujo Shuumatsu Ryokou"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Girls_Last_Tour"
+collaborator = "Airota"
+
+[[project]]
+title = "血界战线&BEYOND"
+title_ja = "血界戦線 & BEYOND"
+title_en = "Kekkai Sensen & Beyond"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Kekkai-Sensen-Beyond"
+
+[[project]]
+title = "Code:Realize ～创世的姬君～"
+title_ja = "Code:Realize ～創世の姫君～"
+title_en = "Code Realize - Sousei no Himegimi"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Code-Realize"
+
+[[project]]
+title = "宝石之国"
+title_ja = "宝石の国"
+title_en = "Land of the Lustrous / Houseki no Kuni"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Houseki-no-Kuni"
+
+[[project]]
+title = "动画同好会"
+title_ja = "アニメガタリズ"
+title_en = "Anime-Gataris"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Anime-Gataris"
+
+[[project]]
+title = "如果有妹妹就好了。"
+title_ja = "妹さえいればいい。"
+title_en = "Imouto sae Ireba Ii."
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Imouto_sae_Ireba_Ii"
+
+[[project]]
+title = "相亲对象是自己的学生，强势的问题儿童。"
+title_ja = "お見合い相手は教え子、強気な、問題児。"
+title_en = " Omiai Aite wa Oshiego, Tsuyoki na, Mondaiji."
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Omitsuyo_w"
+collaborator = "Airota"

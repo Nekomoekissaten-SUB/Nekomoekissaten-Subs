@@ -1,0 +1,86 @@
+[[project]]
+title = "多罗罗"
+title_ja = "どろろ"
+title_en = "Dororo"
+status = "BD ver. Done"
+episodes = 24
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Dororo"
+
+[[project]]
+title = "同居人时而在腿上、时而跑到脑袋上"
+title_ja = "同居人はひざ、時々、頭のうえ。"
+title_en = "Doukyonin wa Hiza, Tokidoki, Atama no Ue. / Hizaue"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Hizaue"
+
+[[project]]
+title = "五等分的新娘"
+title_ja = "五等分の花嫁"
+title_en = "Go-Toubun no Hanayome"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/5Hanayome"
+collaborator = "YUI-7"
+
+[[project]]
+title = "飞翔吧！战机少女"
+title_ja = "ガーリー・エアフォース"
+title_en = "Girly Air Force"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Girly-Air-Force"
+
+[[project]]
+title = "玛娜利亚魔法学院 / 巴哈姆特之怒 Manaria Friends"
+title_ja = "マナリアフレンズ"
+title_en = "Manaria Friends"
+status = "BD ver. Done"
+episodes = 10
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Manaria_Friends"
+
+[[project]]
+title = "圣斗士星矢 圣斗少女翔"
+title_ja = "聖闘士星矢 セインティア翔"
+title_en = " Saint Seiya: Saintia Shou"
+status = "BD ver. Done"
+episodes = 10
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Saintia-sho"
+
+[[project]]
+title = "迷你刀使"
+title_ja = "みにとじ"
+title_en = "Mini Toji"
+status = "Web ver. Done"
+episodes = 11
+
+[[project]]
+title = "灵能百分百II"
+title_ja = "モブサイコ100 II"
+title_en = "Mob Psycho 100 S2"
+status = "Maybe Dead"
+episodes = 13
+
+[[project]]
+title = "荒野的寿飞行队"
+title_ja = "荒野のコトブキ飛行隊"
+title_en = "Kouya no Kotobuki Hikoutai"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Kotobuki"
+extra = "JPCH"
+
+[[project]]
+title = "笨拙之极的上野"
+title_ja = "上野さんは不器用"
+title_en = "Ueno-san wa Bukiyou"
+status = "Update Done"
+episodes = 12
+
+[[project]]
+title = "约定的梦幻岛"
+title_ja = "約束のネバーランド"
+title_en = "Yakusoku no Neverland / The Promised Neverland"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Yakusoku_no_Neverland"

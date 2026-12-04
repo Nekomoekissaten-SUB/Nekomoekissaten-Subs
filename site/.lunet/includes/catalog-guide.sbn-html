@@ -1,0 +1,51 @@
+{{~
+  func guide_text(key)
+    ret localized ui.guide[key] hant.guide[key]
+  end
+~}}
+{{~ func guide_items(key) ~}}
+  {{~ for item in ui.guide[key] ~}}
+  <li>{{ localized item hant.guide[key][for.index] }}</li>
+  {{~ end ~}}
+{{~ end ~}}
+<dialog id="catalog-guide" aria-labelledby="guide-title">
+  <header class="guide-header">
+    <h2 id="guide-title">{{ text "guide_title" }}</h2>
+    <form method="dialog"><button class="guide-close" type="submit" data-aria="close" aria-label="{{ ui.close | html.escape }}" autofocus>×</button></form>
+  </header>
+  <div class="guide-body">
+    <div class="guide-preferences js-only">{{ segment "lang" }}{{ segment "theme" }}</div>
+    <ul>
+      {{ guide_items "notices" }}
+      <li>{{ guide_text "unpackaged" }} {{ external "downgit" "guide-link" }}</li>
+      <li>{{ guide_text "feedback" }} {{ external "issues" "guide-link" }}</li>
+    </ul>
+    <section>
+      <h3>{{ guide_text "license_heading" }}</h3>
+      <p>{{ external "license" "guide-link" }}</p>
+      <ul>{{ guide_items "license_terms" }}</ul>
+    </section>
+    <section>
+      <h3>{{ guide_text "storage_heading" }}</h3>
+      <p>{{ guide_text "storage_intro" }}</p>
+      <p>{{ external "storage" "guide-link" }} · {{ external "packages" "guide-link" }}</p>
+      <p>{{ guide_text "package_types" }} {{ external "effects" "guide-link" }} · {{ external "japanese" "guide-link" }}</p>
+      <p>{{ guide_text "naming" }}</p>
+      <ol>{{ guide_items "package_name" }}</ol>
+      <ul>{{ guide_items "package_exceptions" }}</ul>
+    </section>
+    <section>
+      <h3>{{ guide_text "status_heading" }}</h3>
+      <table>
+        <thead><tr><th scope="col">{{ guide_text "status_code" }}</th><th scope="col">{{ localized ui.columns.status hant.columns.status }}</th><th scope="col">{{ guide_text "status_note" }}</th></tr></thead>
+        <tbody>
+          {{~ for key in (object.keys ui.status) ~}}
+          {{~ state = ui.status[key] ~}}
+          <tr><th scope="row" lang="en">{{ key | html.escape }}</th><td>{{ localized state.label hant.status[key].label }}</td><td>{{ if state.note }}{{ localized state.note hant.status[key].note }}{{ end }}</td></tr>
+          {{~ end ~}}
+        </tbody>
+      </table>
+    </section>
+    <p>{{ readme_link false }}</p>
+  </div>
+</dialog>

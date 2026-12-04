@@ -1,0 +1,122 @@
+[[project]]
+title = "告诉我吧！辣妹子 / 百无禁忌！女高中生私房话 OAD"
+title_ja = "おしえて! ギャル子ちゃん OAD"
+title_en = "Oshiete! Galko-chan OAD"
+status = "BD ver. Done"
+episodes = 1
+
+[[project]]
+title = "干物妹！小埋 OAD2 Ep.14"
+title_zh_hant = "乾物妹！小埋 OAD2 Ep.14"
+title_ja = "干物妹! うまるちゃん OAD2 Ep.14"
+title_en = "Himouto! Umaru-chan OAD2 Ep.14"
+status = "BD ver. Done"
+episodes = 1
+
+[[project]]
+title = "高校舰队 / 青春波纹 OVA"
+title_ja = "ハイスクール・フリート OVA"
+title_en = "High School Fleet OVA"
+status = "BD ver. Done"
+episodes = 1
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Haifuri"
+
+[[project]]
+title = "巧克力与香子兰 OVA"
+title_ja = "ネコぱらOVA"
+title_en = "NEKOPARA OVA"
+status = "BD ver. Done"
+episodes = 1
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Nekopara"
+
+[[project]]
+title = "出包王女 / 天才摔跤手梨斗 OAD 10"
+title_ja = "To LOVEる-とらぶる-ダークネス OAD 10"
+title_en = "To Love-Ru Trouble-Darkness OAD 10"
+status = "BD ver. Done"
+episodes = 1
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/To_Love-Ru_Trouble_Darkness"
+
+[[project]]
+title = "政宗君的复仇 OAD"
+title_ja = "政宗くんのリベンジ OAD"
+title_en = "Masamune-kun no Revenge OAD"
+status = "BD ver. Done"
+episodes = 1
+
+[[project]]
+title = "刀使巫女 刻印一闪的灯火 OVA"
+title_ja = "刀使ノ巫女 刻みし一閃の燈火 OVA"
+title_en = "Toji no Miko: Kizamishi Issen no Tomoshibi OVA"
+status = "Web ver. Done"
+episodes = 2
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Tojitomo"
+extra = "JPCH"
+
+[[project]]
+title = "D4DJ Double Mix"
+title_ja = "D4DJ Double Mix"
+title_en = "D4DJ Double Mix"
+status = "BD ver. Done"
+episodes = 1
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/D4DJ"
+extra = "JPCH"
+
+[[project]]
+title = "碧蓝航线 女王号令"
+title_ja = "アズールレーン Queen's Orders"
+title_en = "Azur Lane: Queen's Orders"
+status = "In Production"
+episodes = 1
+extra = "JPCH"
+
+[[project]]
+title = "我的青春恋爱物语果然有问题 完 OVA"
+title_ja = "やはり俺の青春ラブコメはまちがっている。完 OVA"
+title_en = "Yahari Ore no Seishun Lovecome wa Machigatte Iru. Kan OVA"
+status = "BD ver. Done"
+episodes = 1
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Oregairu"
+
+[[project]]
+title = "总之就是非常可爱 女子高中篇"
+title_ja = "トニカクカワイイ 女子高編"
+status = "In Production"
+episodes = 4
+extra = "JPCH"
+
+[[project]]
+title = "LoveLive! 虹咲学园学园偶像同好会 NEXT SKY"
+title_ja = "ラブライブ！虹ヶ咲学園スクールアイドル同好会 NEXT SKY"
+title_en = "Love Live! Nijigasaki High School Idol Club NEXT SKY"
+status = "BD ver. Done"
+episodes = 1
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Love_Live"
+extra = "JPCH"
+
+[[project]]
+title = "BURN THE WITCH #0.8"
+title_ja = "BURN THE WITCH #0.8"
+title_en = "BURN THE WITCH #0.8"
+status = "Web ver. Done"
+episodes = 1
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/BURN_THE_WITCH"
+extra = "JPCH"
+
+[[project]]
+title = "我内心的糟糕念头 推糟糕"
+title_ja = "ツイヤバ"
+title_en = "Boku no Kokoro no Yabai Yatsu - Twi-Yaba"
+status = "Web ver. Done"
+episodes = 1
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Bokuyaba"
+extra = "JPCH"
+
+[[project]]
+title = "悠哉日常大王 Nonstop OVA"
+title_ja = "のんのんびより　のんすとっぷ OVA"
+title_en = "Non Non Biyori Nonstop OVA"
+status = "BD ver. Done"
+episodes = 1
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Nonnon"
+extra = "JPCH"

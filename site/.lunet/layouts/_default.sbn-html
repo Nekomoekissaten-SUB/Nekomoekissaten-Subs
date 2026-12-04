@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="{{ site.data.ui.intro | html.escape }}">
+  <title>{{ site.data.ui.heading | html.escape }} · {{ site.data.ui.brand | html.escape }}</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      function read(key) {
+        try { return localStorage.getItem("catalog-" + key); }
+        catch { return null; /* Storage is optional in local previews and private browsing. */ }
+      }
+      const languages = ["zh-Hans", "zh-Hant"];
+      const requested = new URLSearchParams(location.search).get("lang");
+      const saved = read("lang");
+      const traditional = (navigator.languages || [navigator.language]).some(tag => /^zh-(hant|tw|hk|mo)\b/i.test(tag));
+      root.lang = languages.includes(requested) ? requested : languages.includes(saved) ? saved : traditional ? "zh-Hant" : "zh-Hans";
+      const density = read("density");
+      root.dataset.density = density === "single" ? "single" : "multi";
+      if (density === "double") {
+        try { localStorage.setItem("catalog-density", "multi"); } catch { /* The chosen density still applies. */ }
+      }
+      const theme = read("theme");
+      const mode = root.dataset.themeMode = ["light", "dark"].includes(theme) ? theme : "auto";
+      root.dataset.theme = mode === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : mode;
+      if (root.lang === "zh-Hant") {
+        document.title = {{ (site.data.ui_hant.heading + " · " + site.data.ui_hant.brand) | object.to_json }};
+        document.querySelector('meta[name="description"]').content = {{ site.data.ui_hant.intro | object.to_json }};
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/catalog.css">
+  <script defer src="assets/catalog.js"></script>
+</head>
+<body>
+{{ content }}
+</body>
+</html>

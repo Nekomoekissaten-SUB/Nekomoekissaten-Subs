@@ -1,0 +1,121 @@
+[[project]]
+title = "BEASTARS"
+title_ja = "BEASTARS"
+title_en = "BEASTARS"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/BEASTARS"
+
+[[project]]
+title = "放学后骰子俱乐部"
+title_ja = "放課後さいころ倶楽部"
+title_en = "Houkago Saikoro Club"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Houkago_Saikoro_Club"
+
+[[project]]
+title = "Null & Peta"
+title_ja = "ぬるぺた"
+title_en = "Null & Peta"
+status = "BD ver. Done"
+episodes = 13
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Null_%26_Peta"
+
+[[project]]
+title = "天华百剑 ～欢迎来到铭治馆～"
+title_ja = "天華百剣 ～めいじ館へようこそ！～"
+title_en = "Tenka Hyakken Meiji-kan e Youkoso"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Tenkahyakken"
+
+[[project]]
+title = "警视厅 特务部 特殊凶恶犯对策室 第七课"
+title_ja = "警視庁 特務部 特殊凶悪犯対策室 第七課 -トクナナ-"
+title_en = "Keishichou Tokumubu Tokushu Kyouakuhan Taisakushitsu Dainanaka: Tokunana"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Tokunana"
+
+[[project]]
+title = "拳愿阿修罗 第二季"
+title_ja = "ケンガンアシュラ 2nd Season"
+title_en = "Kengan Ashura 2nd Season"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Kengan-Ashura"
+extra = "JPCH"
+
+[[project]]
+title = "我不是说了能力要平均值吗"
+title_ja = "私、能力は平均値でって言ったよね！"
+title_en = "Watashi, Nouryoku wa Heikinchi de tte Itta yo ne! / Noukin"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Noukin"
+
+[[project]]
+title = "非枪人生"
+title_ja = "ノー・ガンズ・ライフ"
+title_en = "No Guns Life"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/No-Guns-Life"
+
+[[project]]
+title = "Fairy gone 第二季"
+title_ja = "Fairy gone フェアリーゴーン 第2期"
+title_en = "Fairy gone 2nd Season / Fairy gone Season 1 Part 2"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Fairy-gone"
+extra = "JPCH"
+
+[[project]]
+title = "XL上司。"
+title_ja = "XL上司。"
+title_en = "XL Joushi."
+status = "BD ver. Done"
+episodes = 8
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/XL-Joushi"
+
+[[project]]
+title = "高分少女 II"
+title_ja = "ハイスコアガール II"
+title_en = "Hi Score Girl 2"
+status = "Web ver. Done"
+episodes = 9
+
+[[project]]
+title = "我们真的学不来！ / 我们无法一起学习！"
+title_ja = "ぼくたちは勉強ができない！"
+title_en = "Bokutachi wa Benkyou ga Dekinai!"
+status = "BD ver. Done"
+episodes = 13
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/raw/master/Bokuben"
+
+[[project]]
+title = "小书痴的下克上"
+title_ja = "本好きの下剋上～司書になるためには手段を選んでいられません～"
+title_en = "Honzuki no Gekokujou"
+status = "BD ver. Done"
+episodes = 14
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Honzuki_no_Gekokujou"
+collaborator = "Airota"
+
+[[project]]
+title = "碧蓝航线"
+title_ja = "アズールレーン"
+title_en = "Azur Lane"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Azur_Lane"
+
+[[project]]
+title = "超级小白"
+title_ja = "SUPER SHIRO"
+title_en = "SUPER SHIRO"
+status = "BD ver. Done"
+episodes = 48
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/SUPER_SHIRO"

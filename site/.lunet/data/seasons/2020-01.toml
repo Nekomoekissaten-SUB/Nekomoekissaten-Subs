@@ -1,0 +1,103 @@
+[[project]]
+title = "别对映像研出手！"
+title_ja = "映像研には手を出すな！"
+title_en = "Eizouken ni wa Te wo Dasu na!"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Eizouken"
+
+[[project]]
+title = "请在伸展台上微笑 / 请在T台上微笑"
+title_ja = "ランウェイで笑って"
+title_en = "Runway de Waratte"
+status = "Update Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Runway_de_Waratte"
+
+[[project]]
+title = "室内露营△"
+title_ja = "へやキャン△"
+title_en = "Heya Camp△"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Yurucamp"
+collaborator = "Airota"
+
+[[project]]
+title = "恋爱小行星"
+title_ja = "恋する小惑星"
+title_en = "Koisuru Asteroid"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/raw/master/Koiastv"
+extra = "JPCH"
+
+[[project]]
+title = "pet"
+title_ja = "pet"
+title_en = "pet"
+status = "BD ver. Done"
+episodes = 13
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/pet"
+
+[[project]]
+title = "猫娘乐园"
+title_ja = "ネコぱら"
+title_en = "Nekopara"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Nekopara"
+
+[[project]]
+title = "虚构推理"
+title_ja = "虚構推理"
+title_en = "Kyokou Suiri"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Kyokou_Suiri"
+
+[[project]]
+title = "22/7"
+title_ja = "22/7"
+title_en = "Nanabun no Nijuuni"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/227anime"
+extra = "JPCH"
+
+[[project]]
+title = "奇幻☆怪盗 / 果菜幻影"
+title_ja = "はてな☆イリュージョン"
+title_en = "Hatena☆Illusion"
+status = "Web ver. Done"
+episodes = 12
+
+[[project]]
+title = "异兽魔都"
+title_ja = "ドロヘドロ"
+title_en = "Dorohedoro"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Dorohedoro"
+
+[[project]]
+title = "索玛丽与森林之神"
+title_ja = "ソマリと森の神様"
+title_en = "Somali to Mori no Kamisama"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Somali-anime"
+
+[[project]]
+title = "Rebirth"
+title_ja = "Rebirth"
+title_en = "Rebirth"
+status = "Dead"
+
+[[project]]
+title = "试证明理科生已坠入情网。"
+title_ja = "理系が恋に落ちたので証明してみた。"
+title_en = "Rikei ga Koi ni Ochita no de Shoumei shitemita."
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Rikekoi"

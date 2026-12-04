@@ -1,0 +1,5 @@
+if ghpages
+  baseurl = baseurl ?? "https://nekomoekissaten-sub.github.io"
+  basepath = basepath ?? "/Nekomoekissaten-Subs"
+end
+baseurl = baseurl ?? "https://example.invalid"

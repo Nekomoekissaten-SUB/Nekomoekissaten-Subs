@@ -1,0 +1,127 @@
+[[project]]
+title = "葬送的芙莉莲"
+title_ja = "葬送のフリーレン"
+title_en = "Sousou no Frieren"
+status = "BD ver. Done"
+episodes = 28
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Frieren"
+extra = "JPCH"
+
+[[project]]
+title = "拳愿阿修罗 2期"
+title_ja = "ケンガンアシュラ シーズン2"
+title_en = "Kengan Ashura Season 2"
+status = "ToDo"
+episodes = 12
+extra = "JPCH"
+
+[[project]]
+title = "米基与达利"
+title_ja = "ミギとダリ"
+title_en = "Migi to Dali"
+status = "Web ver. Done"
+episodes = 13
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Migi_to_Dali"
+extra = "JPCH"
+
+[[project]]
+title = "腼腆英雄"
+title_ja = "シャイ"
+title_en = "SHY"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/SHY"
+extra = "JPCH"
+
+[[project]]
+title = "神选"
+title_ja = "カミエラビ GOD.app"
+title_en = "KamiErabi GOD.app"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/KamiErabi"
+extra = "JPCH"
+
+[[project]]
+title = "女友成堆 第2季"
+title_ja = "カノジョも彼女 2期"
+title_en = "Kanojo mo Kanojo S2"
+status = "In Production"
+extra = "JPCH"
+
+[[project]]
+title = "间谍过家家 / 间谍家家酒 3期"
+title_ja = "SPY×FAMILY Season2"
+title_en = "SPY×FAMILY Season2"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/SPYxFAMILY"
+extra = "JPCH"
+
+[[project]]
+title = "迪阿姆帝国物语"
+title_ja = "ティアムーン帝国物語"
+title_en = "Tearmoon Teikoku Monogatari"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Tearmoon"
+extra = "JPCH"
+
+[[project]]
+title = "靠着魔法药剂在异世界活下去！"
+title_ja = "ポーション頼みで生き延びます！"
+title_en = "Potion-danomi de Ikinobimasu!"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Potion"
+extra = "JPCH"
+
+[[project]]
+title = "星灵感应"
+title_ja = "星屑テレパス"
+status = "Update Done"
+extra = "JPCH"
+
+[[project]]
+title = "药师少女的独语 / 药屋少女的呢喃"
+title_ja = "薬屋のひとりごと"
+title_en = "Kusuriya no Hitorigoto"
+status = "BD ver. Done"
+episodes = 24
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Kusuriya_no_Hitorigoto"
+extra = "JPCH"
+
+[[project]]
+title = "高达创元宇宙 / 高达创战元宇宙"
+title_ja = "ガンダムビルドメタバース"
+title_en = "Gundam Build Metaverse"
+status = "Web ver. Done"
+episodes = 3
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Gundam_Build"
+
+[[project]]
+title = "超超超超超喜欢你的100个女朋友"
+title_ja = "君のことが大大大大大好きな100人の彼女"
+title_en = "Hyakkano"
+status = "Update Done"
+episodes = 13
+extra = "JPCH"
+collaborator = "Airota"
+
+[[project]]
+title = "家里蹲吸血姬的苦闷"
+title_ja = "ひきこまり吸血姫の闷々"
+title_en = "Hikikomari Kyuuketsuki no Monmon"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Hikikomari"
+extra = "JPCH"
+
+[[project]]
+title = "想要成为幕后强者！二期"
+title_ja = "陰の実力者になりたくて！ 2期"
+title_en = "Kage no Jitsuryokusha ni Naritakute! S2"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Shadow_Garden"
+extra = "JPCH"

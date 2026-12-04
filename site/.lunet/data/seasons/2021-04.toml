@@ -1,0 +1,103 @@
+[[project]]
+title = "水果篮子 The Final"
+title_ja = "フルーツバスケット The Final"
+title_en = "Fruits Basket The Final"
+status = "BD ver. Done"
+episodes = 13
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Fruba"
+
+[[project]]
+title = "Vivy"
+title_ja = "Vivy -Fluorite Eye’s Song-"
+title_en = "Vivy"
+status = "BD ver. Done"
+episodes = 13
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Vivy"
+
+[[project]]
+title = "剃须。然后捡到女高中生。 / 刮掉胡子的我与捡到的女高中生"
+title_ja = "ひげを剃る。そして女子高生を拾う。"
+title_en = "Hige wo Soru. Soshite Joshikousei wo Hirou."
+status = "BD ver. Done"
+episodes = 13
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Higehiro"
+
+[[project]]
+title = "圣女魔力无所不能"
+title_ja = "聖女の魔力は万能です"
+title_en = "Seijo no Maryoku wa Bannou desu"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Seijyonomaryoku"
+
+[[project]]
+title = "本田小狼与我"
+title_ja = "スーパーカブ"
+title_en = "Super Cub"
+status = "In Production"
+episodes = 12
+extra = "JPCH"
+
+[[project]]
+title = "异世界魔王与召唤少女的奴隶魔术Ω"
+title_ja = "異世界魔王と召喚少女の奴隷魔術Ω"
+title_en = "Isekai Maou to Shoukan Shoujo no Dorei Majutsu Ω"
+status = "BD ver. Done"
+episodes = 10
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Isekaimaou"
+
+[[project]]
+title = "持续狩猎史莱姆三百年，不知不觉就练到LV MAX"
+title_ja = "スライム倒して300年、知らないうちにレベルMAXになってました"
+title_en = "Slime 300 / Slime Taoshite 300-nen, Shiranai Uchi ni Level Max ni Nattemashita"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Slime300"
+
+[[project]]
+title = "86 -不存在的战区-"
+title_ja = "86－エイティシックス－"
+title_en = "86 -Eighty Six-"
+status = "Update Done"
+episodes = 11
+
+[[project]]
+title = "大运动会 ReSTART!"
+title_ja = "バトルアスリーテス大運動会 ReSTART!"
+title_en = "Battle Athletess Daiundoukai ReSTART!"
+status = "Update Done"
+episodes = 12
+collaborator = "PCSUB"
+
+[[project]]
+title = "青梅竹马绝对不会输的恋爱喜剧"
+title_ja = "幼なじみが絶対に負けないラブコメ"
+title_en = "Osananajimi ga Zettai ni Makenai Love Comedy"
+status = "In Production"
+episodes = 12
+
+[[project]]
+title = "EDEN"
+title_ja = "エデン"
+title_en = "EDEN"
+status = "Web ver. Done"
+episodes = 4
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/EDEN"
+extra = "JPCH"
+
+[[project]]
+title = "佐贺偶像是传奇 卷土重来"
+title_ja = "ゾンビランドサガ リベンジ"
+title_en = "Zombie Land Saga Revenge"
+status = "In Production"
+episodes = 12
+extra = "JPCH"
+
+[[project]]
+title = "奇巧计程车"
+title_ja = "オッドタクシー"
+title_en = "ODDTAXI / Odd Taxi"
+status = "BD ver. Done"
+episodes = 13
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/ODDTAXI"
+extra = "JPCH"

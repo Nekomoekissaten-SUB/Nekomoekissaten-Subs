@@ -1,0 +1,56 @@
+name: Catalog checks and Pages
+
+on:
+  push:
+    paths: ['site/**', 'tools/**', 'tests/**', '.github/workflows/catalog.yml']
+  pull_request:
+    paths: ['site/**', 'tools/**', 'tests/**', '.github/workflows/catalog.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: catalog-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - run: python -m pip install -r tools/requirements.txt
+      - run: dotnet tool install --global lunet
+      - run: python tools/sync_hant_titles.py
+      - run: python tools/check_data.py
+      - run: python -m unittest discover -s tests
+      - run: lunet -d ghpages=1 build
+        working-directory: site
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/.lunet/build/www
+
+  deploy:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: catalog
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,63 @@
+[[project]]
+title = "甜心战士 Universe"
+title_ja = "Cutie Honey Universe"
+title_en = "Cutie Honey Universe"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Cutie_Honey_Universe"
+
+[[project]]
+title = "魔法少女网站"
+title_ja = "魔法少女サイト"
+title_en = "Mahou Shoujo Site"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Mahou_Shoujo_Site"
+
+[[project]]
+title = "乳龙帝 / 恶魔高校D×D HERO"
+title_ja = "ハイスクールDxD HERO"
+title_en = "High School DxD Hero"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/High-School-DxD-Hero"
+
+[[project]]
+title = "Comic Girls"
+title_ja = "こみっくがーるず"
+title_en = "Comic Girls"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Comic-Girls"
+collaborator = "YUI-7"
+
+[[project]]
+title = "命运石之门0"
+title_ja = "シュタインズ・ゲート ゼロ"
+title_en = "Steins;Gate 0"
+status = "Web ver. Done"
+episodes = 24
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Steins%3BGate-0"
+
+[[project]]
+title = "魔法少女 俺"
+title_ja = "魔法少女俺"
+title_en = "Mahou Shoujo Ore"
+status = "Dead"
+episodes = 10
+
+[[project]]
+title = "宅男腐女恋爱真难 / 阿宅的戀愛太難"
+title_ja = "ヲタクに恋は難しい"
+title_en = "Wotaku ni Koi wa Muzukashii"
+status = "Maybe Dead"
+episodes = 11
+
+[[project]]
+title = "赛马娘 Pretty Derby"
+title_ja = "ウマ娘 プリティーダービー"
+title_en = "Uma Musume Pretty Derby"
+status = "BD ver. Done"
+episodes = 16
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Umamusume"
+extra = "JPCH"

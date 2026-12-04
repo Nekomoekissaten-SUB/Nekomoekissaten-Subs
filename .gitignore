@@ -1,0 +1,8 @@
+# Lunet generated output
+/site/.lunet/build/
+/site/.lunet/data/titles_zh_hant.toml
+
+# Python bytecode
+__pycache__/
+/.alta
+/.playwright-mcp

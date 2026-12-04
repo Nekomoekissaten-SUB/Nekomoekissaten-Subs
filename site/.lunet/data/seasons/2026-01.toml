@@ -1,0 +1,66 @@
+[[project]]
+title = "他国日记"
+title_ja = "違国日記"
+title_en = "Ikoku Nikki"
+status = "Web ver. Done"
+episodes = 13
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Ikoku_Nikki"
+extra = "JPCH"
+
+[[project]]
+title = "可以帮忙洗干净吗？"
+title_ja = "綺麗にしてもらえますか。"
+status = "In Production"
+
+[[project]]
+title = "阿尔涅的事件簿"
+title_ja = "アルネの事件簿"
+title_en = "Arne no Jikenbo"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Arne_no_Jikenbo"
+extra = "JPCH"
+
+[[project]]
+title = "「凭你也想讨伐魔王？」被勇者小队逐出队伍，只好在王都自在过活"
+title_ja = "「お前ごときが魔王に勝てると思うな」と勇者パーティを追放されたので、王都で気ままに暮らしたい"
+status = "In Production"
+
+[[project]]
+title = "和机器人啪啪啪能算在经验次数里吗？？"
+title_zh_hant = "和機器人啪啪啪能算在經驗次數裡嗎？？"
+title_ja = "アンドロイドは経験人数に入りますか？？"
+status = "In Production"
+
+[[project]]
+title = "相反的你和我"
+title_ja = "正反対な君と僕"
+status = "Update Done"
+extra = "JPCH"
+
+[[project]]
+title = "葬送的芙莉莲 2期"
+title_ja = "葬送のフリーレン 2期"
+title_en = "Sousou no Frieren"
+status = "BD ver. Done"
+episodes = 9
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Frieren"
+extra = "JPCH"
+
+[[project]]
+title = "地狱乐 2期"
+title_ja = "地獄楽 2期"
+title_en = "Jigokuraku S2"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Jigokuraku"
+extra = "JPCH"
+
+[[project]]
+title = "金牌得主 2期"
+title_ja = "メダリスト 第2期"
+title_en = "Medalist S2"
+status = "Web ver. Done"
+episodes = 9
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Medalist"
+extra = "JPCH"

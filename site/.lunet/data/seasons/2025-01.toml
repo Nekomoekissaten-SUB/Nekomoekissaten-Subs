@@ -1,0 +1,108 @@
+[[project]]
+title = "BanG Dream! Ave Mujica"
+title_ja = "BanG Dream! Ave Mujica"
+title_en = "BanG Dream! Ave Mujica"
+status = "Update Done"
+extra = "JPCH"
+
+[[project]]
+title = "全修。"
+title_ja = "全修。"
+title_en = "Zenshuu"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Zenshuu"
+extra = "JPCH"
+
+[[project]]
+title = "Unnamed Memory Act.2"
+title_ja = "Unnamed Memory Act.2"
+status = "Sync Update"
+
+[[project]]
+title = "群花绽放，仿如修罗"
+title_ja = "花は咲く、修羅の如く"
+title_en = "Hanashura"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Hanashura"
+extra = "JPCH"
+
+[[project]]
+title = "黄昏旅店"
+title_ja = "誰ソ彼ホテル"
+title_en = "Tasokare Hotel"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Tasokare_Hotel"
+extra = "JPCH"
+
+[[project]]
+title = "異修羅 2"
+title_ja = "異修羅 2"
+title_en = "Ishura S2"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Ishura"
+extra = "JPCH"
+
+[[project]]
+title = "蜂蜜柠檬苏打"
+title_ja = "ハニーレモンソーダ"
+title_en = "Honey Lemon Soda"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Honey_Lemon_Soda"
+
+[[project]]
+title = "药师少女的独语 / 药屋少女的呢喃 2期"
+title_ja = "薬屋のひとりごと 2期"
+title_en = "Kusuriya no Hitorigoto S2"
+status = "Web ver. Done"
+episodes = 24
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Kusuriya_no_Hitorigoto"
+extra = "JPCH"
+
+[[project]]
+title = "虽然是公会的柜台小姐，但因为不想加班所以打算独自讨伐首领"
+title_ja = "ギルドの受付嬢ですが、残業は嫌なのでボスをソロ討伐しようと思います"
+title_en = "Girumasu"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Girumasu"
+extra = "JPCH"
+
+[[project]]
+title = "UniteUp! -Uni:Birth-"
+title_ja = "UniteUp! -Uni:Birth-"
+status = "In Production"
+
+[[project]]
+title = "君のことが大大大大大好きな100人の彼女 2期"
+title_ja = "君のことが大大大大大好きな100人の彼女 2期"
+status = "Maybe Dead"
+extra = "JPCH"
+collaborator = "Airota"
+
+[[project]]
+title = "金牌得主"
+title_ja = "メダリスト"
+title_en = "Medalist"
+status = "BD ver. Done"
+episodes = 13
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Medalist"
+extra = "JPCH"
+
+[[project]]
+title = "我的幸福婚姻 2期"
+title_ja = "わたしの幸せな結婚 2期"
+title_en = "Watashi no Shiawase na Kekkon S2"
+status = "Web ver. Done"
+episodes = 13
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Watakon"
+extra = "JPCH"
+
+[[project]]
+title = "戦隊レッド 異世界で冒険者になる"
+title_ja = "戦隊レッド 異世界で冒険者になる"
+status = "In Production"

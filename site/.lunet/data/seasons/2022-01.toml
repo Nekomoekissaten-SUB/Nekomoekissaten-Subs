@@ -1,0 +1,97 @@
+[[project]]
+title = "irodorimidori"
+title_ja = "イロドリミドリ"
+title_en = "irodorimidori"
+status = "Web ver. Done"
+episodes = 8
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Irodorimidori"
+
+[[project]]
+title = "里亚德录大地"
+title_ja = "リアデイルの大地にて"
+title_en = "Leadale no Daichi nite"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Leadale"
+
+[[project]]
+title = "慢钓生活"
+title_ja = "スローループ"
+title_en = "SLOW LOOP"
+status = "In Production"
+episodes = 12
+
+[[project]]
+title = "CUE!"
+title_ja = "CUE!"
+title_en = "CUE!"
+status = "BD ver. Done"
+episodes = 24
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/CUE"
+extra = "JPCH"
+
+[[project]]
+title = "更衣人偶坠入爱河"
+title_ja = "その着せ替え人形は恋をする"
+title_en = "Sono Bisque Doll wa Koi wo Suru"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Bisque-Doll"
+
+[[project]]
+title = "明日同学的水手服"
+title_ja = "明日ちゃんのセーラー服"
+title_en = "AKEBI’s sailor uniform"
+status = "In Production"
+episodes = 12
+extra = "JPCH"
+
+[[project]]
+title = "现实主义勇者的王国再建记 第二部"
+title_ja = "現実主義勇者の王国再建記 第二部"
+title_en = "Genjitsu Shugi Yuusha no Oukoku Saikenki 2nd Season"
+status = "Update Done"
+episodes = 13
+extra = "JPCH"
+
+[[project]]
+title = "怪人开发部的黑井津小姐"
+title_ja = "怪人開発部の黒井津さん"
+title_en = "Kaijin Kaihatsu-bu no Kuroitsu-san"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Kuroitsusan"
+
+[[project]]
+title = "公主连接Re：dive 第二季 / 超異域公主連結Re:Dive 與你重逢 第二季"
+title_ja = "プリンセスコネクト！Re:Dive Season2"
+title_en = "Princess Connect! Re:Dive Season 2"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/PCR"
+
+[[project]]
+title = "天才王子的赤字国家振兴术"
+title_ja = "天才王子の赤字国家再生術"
+title_en = "Tensai Ouji no Akaji Kokka Saisei Jutsu"
+status = "BD ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Tensaiouji"
+extra = "JPCH"
+
+[[project]]
+title = "平凡职业成就世界最强 2期"
+title_ja = "ありふれた職業で世界最強 2期"
+title_en = "Arifureta Shokugyou de Sekai Saikyou S2"
+status = "BD ver. Done"
+episodes = 14
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Arifureta"
+
+[[project]]
+title = "少女前线"
+title_ja = "ドールズフロントライン"
+title_en = "Dolls’ Frontline / Girls’ Frontline"
+status = "Web ver. Done"
+episodes = 12
+subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Dolls_Frontline"
+extra = "JPCH"
