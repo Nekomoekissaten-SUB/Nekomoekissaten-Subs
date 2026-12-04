@@ -82,6 +82,15 @@ class CatalogBrowserTests(unittest.TestCase):
         self.assertEqual(dict(actual), {group: expected[group] for group, _ in self.records})
         self.assertEqual(page.locator('.nav-link[aria-disabled="true"]').count(), len(actual) - len(expected))
 
+    def assert_no_horizontal_overflow(self, page, width):
+        # Chromium's root clientWidth can include the reserved scrollbar gutter.
+        scroll, layout = page.locator("html").evaluate("root => [root.scrollWidth, root.offsetWidth]")
+        if width >= 960:
+            self.assertEqual(scroll, layout)
+            self.assertLessEqual(scroll, width)
+        else:
+            self.assertEqual(scroll, width)
+
     def test_combined_facets_chips_url_and_localization(self):
         page = self.open_page(query="?source=shared")
         self.assert_results(page, lambda e: True)
@@ -425,6 +434,52 @@ class CatalogBrowserTests(unittest.TestCase):
         self.choose(page, "lang", "zh-Hant")
         expect(labels).to_have_text(["片名", "集數", "標籤", "狀態", "字幕"], use_inner_text=True)
 
+    def test_desktop_centered_shell_and_responsive_widths(self):
+        for width, height in ((1440, 900), (1920, 1080), (2560, 1440)):
+            with self.subTest(width=width):
+                page = self.open_page(width, height)
+                entries = page.locator(".entries").first.bounding_box()
+                self.assertAlmostEqual(entries["width"], 1010, delta=20)
+                self.assert_no_horizontal_overflow(page, width)
+
+                root = page.locator("html")
+                shell = page.locator(".shell")
+                sidebar = page.locator(".sidebar")
+                main = page.locator("main").bounding_box()
+                frame = shell.bounding_box()
+                side = sidebar.bounding_box()
+                right_gutter = root.evaluate("el => el.offsetWidth") - frame["x"] - frame["width"]
+                self.assertLessEqual(frame["width"], 1376)
+                self.assertAlmostEqual(frame["x"], right_gutter, delta=2)
+                self.assertEqual(side["width"], 280)
+                self.assertGreater(side["x"], 0)
+                self.assertAlmostEqual(side["x"] + side["width"], main["x"], delta=1)
+
+                brand_y = sidebar.locator(".sidebar-brand").bounding_box()["y"]
+                self.assertAlmostEqual(brand_y, page.locator(".masthead").bounding_box()["y"], delta=1)
+                search = sidebar.locator("[data-search]")
+                search_box = search.bounding_box()
+                toolbar = page.locator(".toolbar").bounding_box()
+                self.assertAlmostEqual(search_box["y"] + search_box["height"] / 2,
+                                       toolbar["y"] + toolbar["height"] / 2, delta=1)
+
+                if width == 1440:
+                    self.assertTrue(sidebar.evaluate("el => el.scrollHeight <= el.clientHeight"))
+                if width == 1920:
+                    expect(root).to_have_css("scrollbar-gutter", "stable")
+                    self.assertGreater(root.evaluate("el => el.scrollHeight"), height)
+                    search.fill("Slow Start")
+                    expect(page.locator("[data-result-count]")).to_have_text("1")
+                    self.assertLessEqual(root.evaluate("el => el.scrollHeight"), height)
+                    self.assertAlmostEqual(shell.bounding_box()["x"], frame["x"], delta=1)
+                page.close()
+
+        with self.subTest(width=1024):
+            page = self.open_page(1024, 768)
+            self.assertGreaterEqual(page.locator(".entry .names").first.bounding_box()["width"], 220)
+            self.assert_no_horizontal_overflow(page, 1024)
+            page.close()
+
     def test_mobile_catalog_metadata(self):
         for width, height in ((375, 812), (320, 740)):
             with self.subTest(width=width):
@@ -441,7 +496,7 @@ class CatalogBrowserTests(unittest.TestCase):
                     tags.right > episodes.left + 1 && episodes.bottom > tags.top + 1 && tags.bottom > episodes.top + 1;
                 }).map(row => row.dataset.titleHans)""")
                 self.assertEqual(overlaps, [])
-                self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                self.assert_no_horizontal_overflow(page, width)
                 page.close()
 
     def test_mobile_metadata_wraps_with_long_collaborator(self):
@@ -451,7 +506,7 @@ class CatalogBrowserTests(unittest.TestCase):
         episodes = row.locator(".episodes").bounding_box()
         tags = row.locator(".tags").bounding_box()
         self.assertLessEqual(episodes["y"] + episodes["height"], tags["y"])
-        self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 320)
+        self.assert_no_horizontal_overflow(page, 320)
 
     def test_mobile_and_tablet_drawer(self):
         for width, height in ((375, 812), (320, 740), (768, 1024)):
@@ -461,7 +516,7 @@ class CatalogBrowserTests(unittest.TestCase):
                 expect(page.locator(".toolbar")).not_to_have_css("position", "sticky")
                 expect(page.locator(".quick-links a:visible")).to_have_count(4)
                 sidebar, opener = page.locator("#sidebar"), page.locator(".open-drawer")
-                self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                self.assert_no_horizontal_overflow(page, width)
                 expect(sidebar).to_be_hidden()
                 opener.click()
                 expect(sidebar).to_have_attribute("aria-modal", "true")
@@ -490,7 +545,7 @@ class CatalogBrowserTests(unittest.TestCase):
                 expect(sidebar).to_be_hidden()
                 expect(page.locator("#category-movie")).to_be_focused()
                 expect(page.locator("#category-movie")).to_be_in_viewport()
-                self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                self.assert_no_horizontal_overflow(page, width)
                 page.close()
 
     def test_no_javascript_catalog_and_anchors(self):
@@ -507,7 +562,7 @@ class CatalogBrowserTests(unittest.TestCase):
                 expect(page.locator(".nav-link:visible")).to_have_count(len({group for group, _ in self.records}))
                 page.locator('a[href="#category-live-action"]').click()
                 expect(page.locator("#category-live-action h3")).to_be_in_viewport()
-                self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                self.assert_no_horizontal_overflow(page, width)
                 page.close()
         fallback = self.open_page(query="?lang=zh-Hant", deferred=False)
         expect(fallback.locator(".quick-links [data-guide-open]:visible")).to_have_attribute(
@@ -571,6 +626,7 @@ class CatalogBrowserTests(unittest.TestCase):
         for width, height, locale, color in (
             (1440, 900, "zh-CN", "light"), (1440, 900, "zh-CN", "dark"),
             (1440, 900, "zh-TW", "light"), (1440, 900, "zh-TW", "dark"),
+            (1920, 1080, "zh-CN", "light"), (1920, 1080, "zh-CN", "dark"),
             (375, 812, "zh-CN", "light"), (320, 740, "zh-TW", "dark"),
         ):
             with self.subTest(width=width, locale=locale, color=color):
@@ -578,10 +634,15 @@ class CatalogBrowserTests(unittest.TestCase):
                 root = page.locator("html")
                 expect(root).to_have_attribute("lang", "zh-Hant" if locale == "zh-TW" else "zh-Hans")
                 expect(root).to_have_css("background-color", "rgb(20, 17, 15)" if color == "dark" else "rgb(246, 242, 236)")
-                self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                self.assert_no_horizontal_overflow(page, width)
                 if output:
-                    page.screenshot(path=output / f"{width}x{height}-{locale}-{color}.png")
+                    filename = f"{width}x{height}-{locale}-{color}"
+                    page.screenshot(path=output / f"{filename}.png")
+                    if width >= 1440 and locale == "zh-CN":
+                        page.locator('.nav-link[href="#season-2026-04"]').click()
+                        page.screenshot(path=output / f"{filename}-scrolled.png")
                     if (width, locale, color) == (1440, "zh-CN", "light"):
+                        page.evaluate("window.scrollTo(0, 0)")
                         self.choose(page, "density", "single")
                         page.screenshot(path=output / "1440x900-single.png")
                         page.locator("footer").scroll_into_view_if_needed()
