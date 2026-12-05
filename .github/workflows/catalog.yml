@@ -21,17 +21,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.11'
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
-      - run: python -m pip install -r tools/requirements.txt
       - run: dotnet tool install --global lunet
-      - run: python tools/sync_hant_titles.py
-      - run: python tools/check_data.py
-      - run: python -m unittest discover -s tests
+      - run: dotnet run --file tools/sync_hant_titles.cs
+      - run: dotnet run --file tools/check_data.cs
+      - run: dotnet run --file tests/catalog_tests.cs
       - run: lunet -d ghpages=1 build
         working-directory: site
       - name: Upload Pages artifact

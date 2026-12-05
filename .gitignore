@@ -2,7 +2,10 @@
 /site/.lunet/build/
 /site/.lunet/data/titles_zh_hant.toml
 
-# Python bytecode
+# Manual browser-test bytecode
 __pycache__/
-/.alta
+
+# Keep the shared workflow without tracking local CodeAlta state.
+/.alta/*
+!/.alta/scripts/
 /.playwright-mcp
