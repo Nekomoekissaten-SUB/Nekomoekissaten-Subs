@@ -358,7 +358,8 @@
   }
 
   function syncScrollChrome() {
-    toolbar.classList.toggle("stuck", !mobile.matches && toolbar.getBoundingClientRect().top <= 0);
+    // Sticky positioning can settle a fraction of a pixel below the viewport top.
+    toolbar.classList.toggle("stuck", !mobile.matches && window.scrollY > 0 && toolbar.getBoundingClientRect().top <= 1);
     backTop.hidden = window.scrollY < 480;
     // The final group may never cross the observer's band on a short screen.
     if (window.scrollY === 0 || atPageEnd()) syncLocation();

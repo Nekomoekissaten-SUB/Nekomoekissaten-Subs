@@ -48,9 +48,10 @@ class CatalogBrowserTests(unittest.TestCase):
                     cls.records.append((f"{prefix}-{path.stem}", entry))
 
     def open_page(self, width=1440, height=900, javascript=True, query="", motion="reduce",
-                  locale="zh-CN", color_scheme="light", deferred=True, storage=None):
+                  locale="zh-CN", color_scheme="light", deferred=True, storage=None, device_scale_factor=1):
         context = self.browser.new_context(viewport={"width": width, "height": height}, locale=locale,
-                                           java_script_enabled=javascript, reduced_motion=motion, color_scheme=color_scheme)
+                                           java_script_enabled=javascript, reduced_motion=motion,
+                                           color_scheme=color_scheme, device_scale_factor=device_scale_factor)
         if storage:
             context.add_init_script(f"""for (const [key, value] of Object.entries({json.dumps(storage)}))
               if (!localStorage.getItem('catalog-' + key)) localStorage.setItem('catalog-' + key, value);""")
@@ -91,6 +92,37 @@ class CatalogBrowserTests(unittest.TestCase):
             self.assertLessEqual(scroll, width)
         else:
             self.assertEqual(scroll, width)
+
+    def assert_focus_ring_fits(self, control, container):
+        control.focus()
+        expect(control).to_have_css("outline-style", "solid")
+        clearance = control.evaluate("""(el, selector) => {
+            const rect = el.getBoundingClientRect();
+            const box = el.closest(selector);
+            const bounds = box.getBoundingClientRect();
+            const style = getComputedStyle(box);
+            return {
+                left: rect.left - bounds.left - parseFloat(style.borderLeftWidth),
+                right: bounds.right - rect.right - parseFloat(style.borderRightWidth),
+                top: rect.top - bounds.top - parseFloat(style.borderTopWidth),
+                bottom: bounds.bottom - rect.bottom - parseFloat(style.borderBottomWidth),
+            };
+        }""", container)
+        self.assertGreaterEqual(min(clearance.values()), 4, f"Focus ring clearance in {container}: {clearance}")
+
+    def test_active_filter_chip_focus_ring_fits(self):
+        page = self.open_page(query="?group=done")
+        chip = page.locator('.active-filters .chip[data-remove="group"]')
+        self.assert_focus_ring_fits(chip, ".active-filters")
+
+    def test_mobile_active_filters_scroll_without_page_overflow(self):
+        query = "long-search-term-" * 12
+        page = self.open_page(width=320, height=740, query=f"?q={query}&group=done&sub=yes&production=joint")
+        filters = page.locator(".active-filters")
+        expect(filters.locator(".chip")).to_have_count(4)
+        content_width, viewport_width = filters.evaluate("el => [el.scrollWidth, el.clientWidth]")
+        self.assertGreater(content_width, viewport_width)
+        self.assert_no_horizontal_overflow(page, 320)
 
     def test_combined_facets_chips_url_and_localization(self):
         page = self.open_page(query="?source=shared")
@@ -481,6 +513,22 @@ class CatalogBrowserTests(unittest.TestCase):
         expect(button).to_be_hidden()
         expect(toolbar).not_to_have_class(stuck)
 
+    def test_sticky_toolbar_accepts_fractional_top_at_high_dpi(self):
+        page = self.open_page(device_scale_factor=1.25)
+        toolbar = page.locator(".toolbar")
+        stuck = re.compile(r"\bstuck\b")
+        self.assertEqual(page.evaluate("window.scrollY"), 0)
+        expect(toolbar).not_to_have_class(stuck)
+
+        # Device scale emulation alone doesn't guarantee a fractional sticky position.
+        toolbar.evaluate("el => el.style.top = '0.5px'")
+        page.evaluate("window.scrollTo(0, 479)")
+        self.assertGreater(page.evaluate("window.scrollY"), 0)
+        top = toolbar.evaluate("el => el.getBoundingClientRect().top")
+        self.assertGreater(top, 0)
+        self.assertLess(top, 1)
+        expect(toolbar).to_have_class(stuck)
+
     def test_external_links_have_plain_labels(self):
         page = self.open_page()
         expect(page.locator(".quick-links a:visible")).to_have_text(
@@ -565,8 +613,13 @@ class CatalogBrowserTests(unittest.TestCase):
                                        toolbar["y"] + toolbar["height"] / 2, delta=1)
 
                 if width == 1440:
-                    self.assertTrue(sidebar.evaluate("el => el.scrollHeight <= el.clientHeight"))
+                    self.assertTrue(sidebar.evaluate("""el => el.scrollHeight <= el.clientHeight &&
+                                                               el.scrollWidth <= el.clientWidth"""))
                     self.assert_october_link_fits(sidebar)
+                    first_filter = sidebar.locator('[data-option="group"]').first
+                    for name, control in (("search", search), ("first filter", first_filter)):
+                        with self.subTest(control=name):
+                            self.assert_focus_ring_fits(control, "#sidebar")
                 if width == 1920:
                     expect(root).to_have_css("scrollbar-gutter", "stable")
                     self.assertGreater(root.evaluate("el => el.scrollHeight"), height)

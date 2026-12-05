@@ -158,7 +158,7 @@ h1, h2, h3, p { margin: 0; }
   width: var(--sidebar);
   height: 100vh;
   height: 100dvh;
-  padding: .95rem var(--shell-gap) 1rem 0;
+  padding: .95rem var(--shell-gap) 1rem .3rem;
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -225,6 +225,8 @@ h1 { font-size: clamp(1.32rem, 2vw, 1.8rem); font-weight: 700; line-height: 1.15
 .results b { color: var(--ink); font-size: 1rem; font-variant-numeric: tabular-nums; }
 .preferences { display: flex; flex: none; align-items: center; gap: .4rem; margin-left: auto; }
 .active-filters { display: flex; min-width: 0; gap: .3rem; overflow-x: auto; scrollbar-width: thin; }
+/* Reserve room for focus outlines without shifting the chips. */
+.active-filters:not(:empty) { padding: .25rem; margin: -.25rem; }
 .chip { flex: none; max-width: 15rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .reset { flex: none; padding: .2rem; color: var(--accent); font-size: .76rem; text-decoration: underline; text-underline-offset: .2em; }
 .family { padding-top: 1.05rem; }
