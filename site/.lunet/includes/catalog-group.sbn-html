@@ -1,12 +1,14 @@
 <section class="catalog-group" id="{{ g.id }}" tabindex="-1" aria-labelledby="{{ g.id }}-title">
-  <header class="group-heading"><h3 id="{{ g.id }}-title">{{ localized g.label g.alt }}</h3><span data-group-count>{{ g.entries.size }}</span></header>
-  <div class="column-labels" aria-hidden="true">
-    <span>{{ localized ui.columns.title hant.columns.title }}</span>
-    <span>{{ localized ui.columns.episodes hant.columns.episodes }}</span>
-    <span>{{ localized ui.columns.tags hant.columns.tags }}</span>
-    <span>{{ localized ui.columns.status hant.columns.status }}</span>
-    <span>{{ text "subtitle" }}</span>
-  </div>
+  <header class="group-heading">
+    <div class="group-title">
+      <h3 id="{{ g.id }}-title">{{ localized g.label g.alt }}</h3>
+      <span class="group-count" data-group-count>{{ g.entries.size }}</span>
+    </div>
+    <span class="col-label" aria-hidden="true">{{ localized ui.columns.episodes hant.columns.episodes }}</span>
+    <span class="col-label" aria-hidden="true">{{ localized ui.columns.tags hant.columns.tags }}</span>
+    <span class="col-label" aria-hidden="true">{{ localized ui.columns.status hant.columns.status }}</span>
+    <span class="col-label" aria-hidden="true">{{ text "subtitle" }}</span>
+  </header>
   <ul class="entries" role="list">
     {{~ for entry in g.entries ~}}
     {{~
@@ -47,7 +49,7 @@
           {{~ if !entry.extra && !entry.collaborator ~}}<span class="empty-cell" aria-hidden="true">—</span>{{~ end ~}}
         </div>
       </div>
-      <span class="state" data-tone="{{ state.tone }}"{{ if state.note }} data-note="{{ entry.status | html.escape }}" title="{{ state.note | html.escape }}"{{ end }}>{{ localized state.label hant.status[entry.status].label }}</span>
+      <span class="state" data-tone="{{ state.tone }}">{{ localized state.label hant.status[entry.status].label }}</span>
       {{~ if entry.subtitle_url ~}}<a class="subtitle" href="{{ entry.subtitle_url | html.escape }}" target="_blank" rel="noopener noreferrer" id="{{ row_id }}-sub" aria-labelledby="{{ row_id }} {{ row_id }}-sub">{{ text "subtitle" }}</a>{{~ else ~}}<span class="no-subtitle" aria-hidden="true">—</span>{{~ end ~}}
     </li>
     {{~ end ~}}

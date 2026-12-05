@@ -16,9 +16,11 @@
   const backdrop = $(".backdrop");
   const inputs = all("[data-search]");
   const chips = $("[data-chips]");
-  const result = $("[data-result-count]");
+  const results = all("[data-result-count]");
   const empty = $("[data-empty]");
-  const reset = $("[data-reset]");
+  const resets = all("[data-reset]");
+  const backTop = $(".back-top");
+  const themeColor = $('meta[name="theme-color"]');
   const statusToggle = $("[data-show-status]");
   const statusOptions = $("#status-options");
   const partnerOptions = $("[data-partners]");
@@ -37,14 +39,14 @@
     entries: all(".entry", section).map(row => {
       const { status, statusGroup, hasSub, langType, collab } = row.dataset;
       if (collab) partners.add(collab);
-      const titles = [row.dataset.titleHans, row.dataset.titleHant].filter(Boolean).map(fold);
-      const aliasLines = all(".alias", row);
-      const aliases = aliasLines.map(el => fold(el.textContent));
+      const aliasLines = all(".alias", row).map(cacheText);
       const duplicates = [row.dataset.duplicateJa, row.dataset.duplicateEn].filter(Boolean).map(fold);
       const titleButton = row.querySelector(".expand-toggle");
       const titleText = row.querySelector(".title-text");
+      const variants = all(".sc, .tc", titleText);
+      const titles = (variants.length ? variants : [titleText]).map(cacheText);
       return { row, status, statusGroup, hasSub, langType, collab, partnerName: fold(collab),
-        titles, aliases, duplicates, aliasLines, titleButton, titleText };
+        titles, duplicates, aliasLines, titleButton, titleText };
     }),
   }));
   for (const partner of [...partners].sort()) {
@@ -67,6 +69,72 @@
   let jump;
   let scrollOffset = 0;
   let observer;
+
+  function cacheText(element) {
+    const text = element.textContent;
+    return { element, text, folded: fold(text), highlight: "" };
+  }
+
+  function foldedOffsets(text) {
+    let normalized = "";
+    let end = 0;
+    const sources = [];
+    for (const char of text) {
+      const start = end;
+      end += char.length;
+      const next = text.slice(0, end).normalize("NFKC");
+      let shared = 0;
+      while (shared < normalized.length && normalized[shared] === next[shared]) shared++;
+      // Appending a code point can rewrite the normalized suffix (e.g. ﾃ + ﾞ → デ).
+      const span = [sources[shared]?.[0] ?? start, end];
+      sources.length = shared;
+      while (sources.length < next.length) sources.push(span);
+      normalized = next;
+    }
+    const offsets = [];
+    let index = 0;
+    for (const char of normalized) {
+      const start = sources[index][0];
+      index += char.length;
+      const span = [start, sources[index - 1][1]];
+      const length = char.toLowerCase().length;
+      for (let unit = 0; unit < length; unit++) offsets.push(span);
+    }
+    return offsets;
+  }
+
+  function renderHits(line, query) {
+    const { element, text, folded } = line;
+    const highlight = query && folded.includes(query) ? query : "";
+    if (line.highlight === highlight) return;
+    line.highlight = highlight;
+    if (!highlight) {
+      element.textContent = text;
+      return;
+    }
+
+    const offsets = foldedOffsets(text);
+    const ranges = [];
+    for (let index = folded.indexOf(highlight); index !== -1; index = folded.indexOf(highlight, index + highlight.length)) {
+      const start = offsets[index][0];
+      const end = offsets[index + highlight.length - 1][1];
+      const last = ranges[ranges.length - 1];
+      if (last && start < last[1]) last[1] = Math.max(last[1], end);
+      else ranges.push([start, end]);
+    }
+    const fragment = document.createDocumentFragment();
+    let cursor = 0;
+    for (const [start, end] of ranges) {
+      if (start > cursor) fragment.append(text.slice(cursor, start));
+      const mark = document.createElement("mark");
+      mark.className = "hit";
+      mark.textContent = text.slice(start, end);
+      fragment.append(mark);
+      cursor = end;
+    }
+    if (cursor < text.length) fragment.append(text.slice(cursor));
+    element.replaceChildren(fragment);
+  }
 
   function readFilters() {
     const params = new URLSearchParams(location.search);
@@ -138,7 +206,7 @@
       fragment.append(chip);
     }
     chips.replaceChildren(fragment);
-    reset.hidden = !items.length;
+    for (const reset of resets) reset.hidden = !items.length;
     const badge = drawerButton.querySelector("[data-active-count]");
     badge.hidden = !items.length;
     badge.textContent = items.length;
@@ -153,7 +221,7 @@
       // Read every width before changing buttons so an entire filtered view uses one layout.
       const controls = visibleEntries.map(({ row, titleButton, titleText, aliasLines }) => {
         const expanded = row.classList.contains("expanded") || row.classList.contains("alias-hit");
-        const enabled = expanded || overflows(titleText) || (single ? aliasLines.length > 0 : aliasLines.some(overflows));
+        const enabled = expanded || overflows(titleText) || (single ? aliasLines.length > 0 : aliasLines.some(line => overflows(line.element)));
         return { titleButton, expanded, enabled };
       });
       for (const { titleButton, expanded, enabled } of controls) {
@@ -174,14 +242,15 @@
   function renderFilters() {
     clearTimeout(pendingTitleClick);
     const query = fold(filters.q.trim());
+    const inactiveLanguage = root.lang === "zh-Hant" ? "sc" : "tc";
     for (const input of inputs) if (input.value !== filters.q) input.value = filters.q;
     visibleEntries = [];
     for (const group of groups) {
       let matches = 0;
       for (const entry of group.entries) {
-        const { row, status, statusGroup, hasSub, langType, collab } = entry;
-        const titleMatch = !query || entry.titles.some(title => title.includes(query));
-        const aliasHit = !titleMatch && entry.aliases.some(alias => alias.includes(query));
+        const { row, status, statusGroup, hasSub, langType, collab, titles, aliasLines } = entry;
+        const titleMatch = !query || titles.some(title => title.folded.includes(query));
+        const aliasHit = !titleMatch && aliasLines.some(alias => alias.folded.includes(query));
         const visible = (titleMatch || aliasHit || entry.duplicates.some(name => name.includes(query)) || entry.partnerName.includes(query))
           && (filters.group === "all" || filters.group === statusGroup)
           && (!filters.status.size || filters.status.has(status))
@@ -191,6 +260,8 @@
           && (!filters.partner.size || filters.partner.has(collab));
         row.hidden = !visible;
         row.classList.toggle("alias-hit", preferences.density === "single" && aliasHit);
+        for (const title of titles) renderHits(title, visible && !title.element.classList.contains(inactiveLanguage) ? query : "");
+        for (const alias of aliasLines) renderHits(alias, visible ? query : "");
         if (visible) {
           matches++;
           visibleEntries.push(entry);
@@ -203,7 +274,8 @@
       group.link.tabIndex = matches ? 0 : -1;
     }
     for (const family of families) family.hidden = !family.querySelector(".catalog-group:not([hidden])");
-    result.textContent = visibleEntries.length;
+    const total = String(visibleEntries.length);
+    for (const result of results) if (result.textContent !== total) result.textContent = total;
     empty.hidden = visibleEntries.length > 0;
     renderChips();
     updateButtons();
@@ -231,6 +303,7 @@
   function applyTheme() {
     root.dataset.themeMode = preferences.theme;
     root.dataset.theme = preferences.theme === "auto" ? (systemDark.matches ? "dark" : "light") : preferences.theme;
+    themeColor.content = getComputedStyle(root).getPropertyValue("--bg").trim();
   }
 
   function localize() {
@@ -240,7 +313,6 @@
     $("meta[name=description]").content = ui.intro;
     for (const input of inputs) input.placeholder = ui.search_hint;
     for (const el of all("[data-aria]")) el.setAttribute("aria-label", ui.aria[el.dataset.aria] ?? ui[el.dataset.aria]);
-    for (const el of all("[data-note]")) el.title = ui.status[el.dataset.note].note;
   }
 
   function setPreference(key, value) {
@@ -268,10 +340,28 @@
   }
 
   function setCurrent(link) {
-    if (link === currentLink) return;
-    currentLink?.removeAttribute("aria-current");
-    currentLink = link;
-    currentLink?.setAttribute("aria-current", "location");
+    if (link !== currentLink) {
+      currentLink?.removeAttribute("aria-current");
+      currentLink = link;
+      currentLink?.setAttribute("aria-current", "location");
+    }
+    if (!mobile.matches && link && sidebar.scrollHeight > sidebar.clientHeight) {
+      const viewport = sidebar.getBoundingClientRect();
+      const bounds = link.getBoundingClientRect();
+      if (bounds.top < viewport.top) sidebar.scrollTop += bounds.top - viewport.top - 24;
+      else if (bounds.bottom > viewport.bottom) sidebar.scrollTop += bounds.bottom - viewport.bottom + 24;
+    }
+  }
+
+  function atPageEnd() {
+    return window.scrollY > 0 && Math.ceil(window.scrollY + innerHeight) >= root.scrollHeight;
+  }
+
+  function syncScrollChrome() {
+    toolbar.classList.toggle("stuck", !mobile.matches && toolbar.getBoundingClientRect().top <= 0);
+    backTop.hidden = window.scrollY < 480;
+    // The final group may never cross the observer's band on a short screen.
+    if (window.scrollY === 0 || atPageEnd()) syncLocation();
   }
 
   function syncLocation() {
@@ -280,8 +370,7 @@
     if (jump && !jump.section.hidden && window.scrollY === jump.offset) return;
     jump = undefined;
     const visible = groups.filter(g => !g.section.hidden);
-    const atEnd = window.scrollY > 0 && Math.ceil(window.scrollY + innerHeight) >= root.scrollHeight;
-    const current = atEnd ? visible[visible.length - 1] : visible.find(g => g.section.getBoundingClientRect().bottom > scrollOffset);
+    const current = atPageEnd() ? visible[visible.length - 1] : visible.find(g => g.section.getBoundingClientRect().bottom > scrollOffset);
     setCurrent(current?.link);
   }
 
@@ -312,6 +401,7 @@
     });
     for (const group of groups) observer.observe(group.section);
     syncLocation();
+    syncScrollChrome();
     queueTitleMeasure();
   }
 
@@ -380,8 +470,11 @@
       pendingTitleClick = setTimeout(() => {
         if (!row.hidden && !toggle.hidden && !window.getSelection()?.toString()) toggleRow(row, toggle);
       }, 500);
-    } else if (button?.hasAttribute("data-remove") || button === reset) {
-      if (button === reset) {
+    } else if (button === backTop) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      main.focus({ preventScroll: true });
+    } else if (button?.matches("[data-remove], [data-reset]")) {
+      if (button.hasAttribute("data-reset")) {
         filters.q = "";
         for (const key of facets) filters[key] = "all";
         filters.status.clear();
@@ -395,7 +488,9 @@
       }
       renderFilters();
       writeFilters();
-      (chips.firstElementChild ?? searchInput())?.focus({ preventScroll: true });
+      const focusTarget = sidebar.contains(button) ? sidebar.querySelector('[data-option="group"][value="all"]')
+        : chips.firstElementChild ?? searchInput();
+      focusTarget?.focus({ preventScroll: true });
     } else if (button === drawerButton) setDrawer(true);
     else if (button?.matches(".close-drawer") || event.target === backdrop) setDrawer(false);
     else {
@@ -445,6 +540,7 @@
   systemDark.addEventListener("change", applyTheme);
   mobile.addEventListener("change", () => setDrawer(false, false));
   window.addEventListener("resize", measureHeader);
+  window.addEventListener("scroll", syncScrollChrome, { passive: true });
   localize();
   renderFilters();
   root.classList.add("enhanced");

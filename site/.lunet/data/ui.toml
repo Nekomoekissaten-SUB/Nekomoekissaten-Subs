@@ -16,6 +16,7 @@ collab = "合作"
 subtitle = "字幕"
 empty = "没有符合条件的作品"
 reset = "清除筛选"
+back_to_top = "顶部"
 remove = "移除"
 guide_title = "注意事项"
 copyright = "本组字幕基于 CC BY-NC-ND 4.0 协议授权"
@@ -31,6 +32,7 @@ partner = "合作组"
 density = "列表密度"
 lang = "界面语言"
 theme = "主题"
+back_to_top = "回到顶部"
 
 [group]
 all = "全部"
@@ -68,7 +70,6 @@ light = "浅"
 dark = "深"
 
 [columns]
-title = "片名"
 episodes = "集数"
 tags = "标签"
 status = "状态"

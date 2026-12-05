@@ -61,7 +61,8 @@ class CatalogBrowserTests(unittest.TestCase):
         page.set_default_timeout(4000)
         errors, remote = [], []
         page.on("pageerror", lambda error: errors.append(str(error)))
-        page.on("request", lambda r: remote.append(r.url) if not r.url.startswith(self.url) else None)
+        page.on("request", lambda r: remote.append(r.url)
+                if urlsplit(r.url).scheme in {"http", "https"} and not r.url.startswith(self.url) else None)
         self.addCleanup(self.assertEqual, errors, [], "JavaScript errors")
         self.addCleanup(self.assertEqual, remote, [], "Remote asset requests")
         page.goto(self.url + query)
@@ -75,7 +76,7 @@ class CatalogBrowserTests(unittest.TestCase):
     def assert_results(self, page, predicate):
         expected = Counter(group for group, entry in self.records if predicate(entry))
         count = sum(expected.values())
-        expect(page.locator("[data-result-count]")).to_have_text(str(count))
+        expect(page.locator(".toolbar [data-result-count]")).to_have_text(str(count))
         self.assertEqual(page.locator(".entry:visible").count(), count)
         self.assertEqual(page.locator(".catalog-group:visible").count(), len(expected))
         actual = page.locator(".nav-link").evaluate_all("links => links.map(a => [a.hash.slice(1), Number(a.querySelector('small').textContent)])")
@@ -126,7 +127,7 @@ class CatalogBrowserTests(unittest.TestCase):
         self.assertNotIn("partner", parse_qs(urlsplit(page.url).query))
         page.locator('.chip[data-remove="q"]').click()
         self.assert_results(page, lambda e: e["status"] == "BD ver. Done" and e.get("extra") == "JPCH" and e.get("subtitle_url"))
-        page.locator("[data-reset]").click()
+        page.locator(".toolbar [data-reset]").click()
         self.assert_results(page, lambda e: True)
         self.assertEqual(parse_qs(urlsplit(page.url).query), {"source": ["shared"]})
 
@@ -170,10 +171,11 @@ class CatalogBrowserTests(unittest.TestCase):
         self.choose(page, "partner", "PCSUB")
         self.assert_results(page, lambda e: e["status"] in {"Dead", "Update Done"} and not e.get("extra")
                             and not e.get("subtitle_url") and e.get("collaborator") in {"Airota", "PCSUB"})
-        page.locator("[data-reset]").click()
+        page.locator(".toolbar [data-reset]").click()
         self.choose(page, "production", "solo")
         self.assert_results(page, lambda e: "collaborator" not in e)
-        expect(page.locator('[data-note="Web ver. Done"]').first).to_have_attribute("title", "也可能是 TV 合集")
+        expect(page.locator('.state[title], .state[data-note], [data-option="status"][title],'
+                            ' [data-option="status"][data-note]')).to_have_count(0)
 
     def test_multiline_deduplicates_names_and_only_expands_clipped_rows(self):
         page = self.open_page(storage={"density": "double"})
@@ -209,7 +211,10 @@ class CatalogBrowserTests(unittest.TestCase):
         toggle = row.get_by_role("button", name="Josee、老虎和鱼", exact=True)
         expect(toggle).to_be_visible()
         expect(toggle).to_have_attribute("aria-expanded", "false")
-        toggle.click()
+        toggle.scroll_into_view_if_needed()
+        bounds = toggle.bounding_box()
+        # The enlarged hit area extends above and to the left of the visible chevron.
+        page.mouse.click(bounds["x"] - 6, bounds["y"] - 2)
         expect(toggle).to_have_attribute("aria-expanded", "true")
         self.assertFalse(clipped.evaluate("el => el.scrollWidth > el.clientWidth"))
         toggle.press("Enter")
@@ -229,9 +234,11 @@ class CatalogBrowserTests(unittest.TestCase):
                 else:
                     expect(aliases).to_be_hidden()
                 title = row.locator(".title-text")
+                expect(title.locator("mark.hit:visible")).to_have_text(name)
                 title.scroll_into_view_if_needed()
                 start, end, y = title.evaluate("""el => {
-                  const node = el.querySelector('.sc')?.firstChild ?? el.firstChild;
+                  const walker = document.createTreeWalker(el.querySelector('.sc') ?? el, NodeFilter.SHOW_TEXT);
+                  const node = walker.nextNode();
                   const range = document.createRange();
                   range.setStart(node, 1);
                   range.setEnd(node, 5);
@@ -254,7 +261,7 @@ class CatalogBrowserTests(unittest.TestCase):
         row = page.locator(f'.entry[data-title-hans="{name}"]')
         aliases = row.locator(".aliases")
         expect(aliases).to_be_hidden()
-        row.locator(".title-text").dblclick()
+        row.locator(".title-text mark.hit:visible").dblclick()
         page.clock.fast_forward(1000)
         selection = page.evaluate("window.getSelection().toString()")
         self.assertTrue(selection, "Double-click did not select title text")
@@ -300,6 +307,52 @@ class CatalogBrowserTests(unittest.TestCase):
         page.reload()
         expect(page.locator("html")).to_have_attribute("data-density", "single")
 
+    def test_search_highlight_follows_language_and_clears(self):
+        page = self.open_page(query="?lang=zh-Hans", storage={"density": "single"})
+        search = page.locator("[data-search]:visible")
+        row = page.locator(MULTI_TAG_ROW)
+        search.fill("１００")
+        expect(row.locator(".title-text mark.hit:visible")).to_have_text("100")
+
+        search.fill("乾物妹")
+        title = page.locator(".entry:visible .title-text")
+        expect(title).to_contain_text("干物妹", use_inner_text=True)
+        expect(title.locator("mark.hit:visible")).to_have_count(0)
+        self.choose(page, "lang", "zh-Hant")
+        expect(title.locator("mark.hit:visible")).to_have_text("乾物妹")
+        self.choose(page, "lang", "zh-Hans")
+        expect(title.locator("mark.hit")).to_have_count(0)
+
+        search.fill("ＢＵＴＡＩ ｙａｇａｔｅ")
+        alias = page.locator("#category-stage .alias-en")
+        expect(alias.locator("mark.hit")).to_have_text("Butai Yagate")
+        expect(alias).to_be_visible()
+        search.fill("")
+        expect(page.locator("mark.hit")).to_have_count(0)
+        expect(alias).to_have_text("Butai Yagate Kimi Ni Naru")
+        self.assert_results(page, lambda e: True)
+
+    def test_highlight_preserves_ligatures_voicing_and_non_bmp_text(self):
+        page = self.open_page()
+        alias = page.locator("#category-stage .alias-en")
+        original = "Butai Yagate Kimi Ni Naru"
+        source = "𠮷 ﬁ ﾃﾞ"
+
+        def replace_alias(route):
+            response = route.fetch()
+            markup = response.text()
+            route.fulfill(response=response, body=markup.replace(f">{original}</span>", f">{source}</span>", 1))
+
+        page.route(self.url, replace_alias)
+        page.reload()
+        expect(alias).to_have_text(source)
+        search = page.locator("[data-search]:visible")
+        for query, expected in (("𠮷", "𠮷"), ("f", "ﬁ"), ("デ", "ﾃﾞ")):
+            with self.subTest(query=query):
+                search.fill(query)
+                expect(alias.locator("mark.hit")).to_have_text(expected)
+                expect(alias).to_have_text(source)
+
     def test_browser_language_and_url_override_at_first_paint(self):
         for locale, query, storage, expected in (
             ("zh-TW", "", None, "zh-Hant"),
@@ -328,26 +381,35 @@ class CatalogBrowserTests(unittest.TestCase):
     def test_theme_language_and_density_before_deferred_script(self):
         page = self.open_page()
         root = page.locator("html")
+        theme_color = page.locator('meta[name="theme-color"]')
+        expect(theme_color).to_have_attribute("content", "#f6f2ec")
+        expect(page.locator('link[rel="icon"]')).to_have_attribute("href", re.compile(r"^data:image/svg\+xml,"))
         page.emulate_media(color_scheme="dark")
         expect(root).to_have_attribute("data-theme", "dark")
+        expect(theme_color).to_have_attribute("content", "#14110f")
         self.choose(page, "theme", "light")
         expect(root).to_have_css("background-color", "rgb(246, 242, 236)")
+        expect(theme_color).to_have_attribute("content", "#f6f2ec")
         self.choose(page, "theme", "dark")
         page.emulate_media(color_scheme="light")
         expect(root).to_have_css("background-color", "rgb(20, 17, 15)")
+        expect(theme_color).to_have_attribute("content", "#14110f")
         self.choose(page, "lang", "zh-Hant")
         self.choose(page, "density", "single")
         page.route("**/catalog.js", lambda route: route.fulfill(body=""))
         page.reload()
         expect(root).to_have_attribute("data-theme", "dark")
+        expect(theme_color).to_have_attribute("content", "#14110f")
         expect(root).to_have_attribute("data-density", "single")
         expect(page.locator("h1")).to_have_text("字幕項目目錄", use_inner_text=True)
         page.unroute("**/catalog.js")
         page.reload()
         self.choose(page, "theme", "auto")
         expect(root).to_have_attribute("data-theme", "light")
+        expect(theme_color).to_have_attribute("content", "#f6f2ec")
         page.emulate_media(color_scheme="dark")
         expect(root).to_have_attribute("data-theme", "dark")
+        expect(theme_color).to_have_attribute("content", "#14110f")
 
     def test_desktop_navigation_and_links(self):
         page = self.open_page(motion="no-preference")
@@ -381,10 +443,48 @@ class CatalogBrowserTests(unittest.TestCase):
         page.locator("#category-stage").evaluate("g => g.scrollIntoView()")
         expect(page.locator('.nav-link[href="#category-stage"]')).to_have_attribute("aria-current", "location")
 
+    def test_short_screen_sidebar_follows_current_without_moving_page(self):
+        page = self.open_page(1366, 768)
+        sidebar = page.locator("#sidebar")
+        stage = sidebar.locator('a[href="#category-stage"]')
+        self.assertTrue(stage.evaluate("a => a.getBoundingClientRect().bottom > a.closest('aside').clientHeight"))
+        y = page.evaluate("""() => {
+          window.scrollTo(0, document.documentElement.scrollHeight);
+          return window.scrollY;
+        }""")
+        expect(stage).to_have_attribute("aria-current", "location")
+        expect(stage).to_be_in_viewport(ratio=1)
+        expect(page.locator("#category-stage h3")).to_be_in_viewport()
+        self.assertGreater(sidebar.evaluate("el => el.scrollTop"), 0)
+        self.assertEqual(page.evaluate("window.scrollY"), y)
+        self.assert_no_horizontal_overflow(page, 1366)
+
+    def test_back_to_top_visibility_and_focus(self):
+        page = self.open_page(motion="no-preference")
+        button = page.locator(".back-top")
+        toolbar = page.locator(".toolbar")
+        stuck = re.compile(r"\bstuck\b")
+        expect(button).to_be_hidden()
+        expect(toolbar).not_to_have_class(stuck)
+        page.evaluate("window.scrollTo(0, 479)")
+        expect(toolbar).to_have_class(stuck)
+        expect(button).to_be_hidden()
+        page.evaluate("window.scrollTo(0, 480)")
+        expect(button).to_be_visible()
+        expect(button).to_have_accessible_name("回到顶部")
+        self.choose(page, "lang", "zh-Hant")
+        expect(button).to_have_accessible_name("回到頂部")
+        expect(button).to_contain_text("頂部", use_inner_text=True)
+        button.press("Enter")
+        expect(page.locator("#catalog")).to_be_focused()
+        self.assertEqual(page.evaluate("window.scrollY"), 0)
+        expect(button).to_be_hidden()
+        expect(toolbar).not_to_have_class(stuck)
+
     def test_external_links_have_plain_labels(self):
         page = self.open_page()
         expect(page.locator(".quick-links a:visible")).to_have_text(
-            ["字幕存储库", "问题反馈", "反馈表单", "注意事项"], use_inner_text=True)
+            ["字幕存储库", "问题反馈", "反馈表单"], use_inner_text=True)
         self.assertFalse(page.locator("body").evaluate("body => body.textContent.includes('↗')"),
                          "The catalog contains an external-link arrow")
         self.assertTrue(page.locator('a[href^="http"]').evaluate_all("""links => links.every(a =>
@@ -401,8 +501,8 @@ class CatalogBrowserTests(unittest.TestCase):
     def test_desktop_catalog_columns(self):
         page = self.open_page()
         group = page.locator("#season-2023-10")
-        labels = group.locator(".column-labels > span")
-        expect(labels).to_have_text(["片名", "集数", "标签", "状态", "字幕"], use_inner_text=True)
+        labels = group.locator(".group-heading .col-label")
+        expect(labels).to_have_text(["集数", "标签", "状态", "字幕"], use_inner_text=True)
         row = group.locator(MULTI_TAG_ROW)
         expect(row.locator(".episodes")).to_have_text("13 集")
         expect(row.locator(".tags > span")).to_have_text(["中日双语", "合作 · Airota"], use_inner_text=True)
@@ -413,26 +513,27 @@ class CatalogBrowserTests(unittest.TestCase):
             expect(placeholder).to_have_attribute("aria-hidden", "true")
 
         # Measure the label text rather than the grid item, which can stretch across the column.
-        headers = labels.evaluate_all("""labels => labels.map(label => {
+        centers = labels.evaluate_all("""labels => labels.map(label => {
           const range = document.createRange();
           range.selectNodeContents(label);
           const { left, width } = range.getBoundingClientRect();
-          return [left, left + width / 2];
+          return left + width / 2;
         })""")
-        self.assertAlmostEqual(row.locator(".title").bounding_box()["x"], headers[0][0], delta=1)
-        for index, cell in enumerate([
+        heading = group.locator(".group-heading h3").bounding_box()
+        self.assertAlmostEqual(row.locator(".title").bounding_box()["x"], heading["x"], delta=1)
+        for center, cell in zip(centers, [
             row.locator(".episodes"), row.locator(".tags"), row.locator(".state"), row.locator(".no-subtitle"),
-        ], start=1):
+        ], strict=True):
             bounds = cell.bounding_box()
-            self.assertAlmostEqual(bounds["x"] + bounds["width"] / 2, headers[index][1], delta=1)
+            self.assertAlmostEqual(bounds["x"] + bounds["width"] / 2, center, delta=1)
         link = group.locator(".subtitle").first.bounding_box()
-        self.assertAlmostEqual(link["x"] + link["width"] / 2, headers[4][1], delta=1)
+        self.assertAlmostEqual(link["x"] + link["width"] / 2, centers[-1], delta=1)
 
         bilingual, collaborator = [tag.bounding_box() for tag in row.locator(".tags > span").all()]
         self.assertAlmostEqual(bilingual["y"], collaborator["y"], delta=1)
         self.assertAlmostEqual(bilingual["height"], collaborator["height"], delta=1)
         self.choose(page, "lang", "zh-Hant")
-        expect(labels).to_have_text(["片名", "集數", "標籤", "狀態", "字幕"], use_inner_text=True)
+        expect(labels).to_have_text(["集數", "標籤", "狀態", "字幕"], use_inner_text=True)
 
     def test_desktop_centered_shell_and_responsive_widths(self):
         for width, height in ((1440, 900), (1920, 1080), (2560, 1440)):
@@ -465,11 +566,12 @@ class CatalogBrowserTests(unittest.TestCase):
 
                 if width == 1440:
                     self.assertTrue(sidebar.evaluate("el => el.scrollHeight <= el.clientHeight"))
+                    self.assert_october_link_fits(sidebar)
                 if width == 1920:
                     expect(root).to_have_css("scrollbar-gutter", "stable")
                     self.assertGreater(root.evaluate("el => el.scrollHeight"), height)
                     search.fill("Slow Start")
-                    expect(page.locator("[data-result-count]")).to_have_text("1")
+                    expect(page.locator(".toolbar [data-result-count]")).to_have_text("1")
                     self.assertLessEqual(root.evaluate("el => el.scrollHeight"), height)
                     self.assertAlmostEqual(shell.bounding_box()["x"], frame["x"], delta=1)
                 page.close()
@@ -499,6 +601,28 @@ class CatalogBrowserTests(unittest.TestCase):
                 self.assert_no_horizontal_overflow(page, width)
                 page.close()
 
+    def test_tablet_cards_below_desktop_breakpoint(self):
+        page = self.open_page(768, 1024)
+        row = page.locator(MULTI_TAG_ROW)
+        self.assertGreater(row.locator(".episodes").bounding_box()["y"], row.locator(".state").bounding_box()["y"])
+        label = page.locator(".group-heading .col-label").first
+        expect(label).to_be_hidden()
+        expect(row.locator(".no-subtitle")).to_be_visible()
+        expect(row.locator(".no-subtitle")).to_have_text("—")
+        page.evaluate("document.fonts.ready.then(() => true)")
+        clipped = page.locator(".title-text").evaluate_all("""titles => titles.filter(title => {
+          const rect = title.getBoundingClientRect();
+          return rect.height && rect.top >= 0 && rect.top < innerHeight && title.scrollWidth > title.clientWidth;
+        }).map(title => title.innerText)""")
+        self.assertEqual(clipped, [])
+        self.assert_no_horizontal_overflow(page, 768)
+        page.set_viewport_size({"width": 959, "height": 1024})
+        expect(label).to_be_hidden()
+        page.set_viewport_size({"width": 960, "height": 1024})
+        expect(label).to_be_visible()
+        expect(page.locator(".open-drawer")).to_be_hidden()
+        self.assert_no_horizontal_overflow(page, 960)
+
     def test_mobile_metadata_wraps_with_long_collaborator(self):
         page = self.open_page(width=320, height=740)
         row = page.locator(MULTI_TAG_ROW)
@@ -508,28 +632,35 @@ class CatalogBrowserTests(unittest.TestCase):
         self.assertLessEqual(episodes["y"] + episodes["height"], tags["y"])
         self.assert_no_horizontal_overflow(page, 320)
 
+    def assert_october_link_fits(self, sidebar):
+        october = sidebar.locator('a[href="#season-2020-10"]')
+        expect(october.locator("small")).to_have_text("24")
+        self.assertTrue(october.evaluate("""a => {
+            const cell = a.getBoundingClientRect();
+            const month = a.querySelector('span').getBoundingClientRect();
+            const count = a.querySelector('small').getBoundingClientRect();
+            return month.x >= cell.x && month.right < count.x && count.right <= cell.right &&
+                   count.top < month.bottom && count.bottom > month.top;
+        }"""))
+
     def test_mobile_and_tablet_drawer(self):
         for width, height in ((375, 812), (320, 740), (768, 1024)):
             with self.subTest(width=width):
                 page = self.open_page(width, height, motion="no-preference" if width == 375 else "reduce")
                 expect(page.locator(".mobile-head")).to_have_css("position", "sticky")
                 expect(page.locator(".toolbar")).not_to_have_css("position", "sticky")
-                expect(page.locator(".quick-links a:visible")).to_have_count(4)
+                expect(page.locator(".quick-links a:visible")).to_have_count(3)
                 sidebar, opener = page.locator("#sidebar"), page.locator(".open-drawer")
                 self.assert_no_horizontal_overflow(page, width)
+                if width == 375:
+                    for button in page.locator('.mobile-head [data-option="lang"]').all():
+                        bounds = button.bounding_box()
+                        self.assertGreaterEqual(min(bounds["width"], bounds["height"]), 28)
                 expect(sidebar).to_be_hidden()
                 opener.click()
                 expect(sidebar).to_have_attribute("aria-modal", "true")
                 expect(page.locator(".close-drawer")).to_be_focused()
-                october = sidebar.locator('a[href="#season-2020-10"]')
-                expect(october.locator("small")).to_have_text("24")
-                self.assertTrue(october.evaluate("""a => {
-                    const cell = a.getBoundingClientRect();
-                    const month = a.querySelector('span').getBoundingClientRect();
-                    const count = a.querySelector('small').getBoundingClientRect();
-                    return month.x >= cell.x && month.right < count.x && count.right <= cell.right &&
-                           count.top < month.bottom && count.bottom > month.top;
-                }"""))
+                self.assert_october_link_fits(sidebar)
                 page.keyboard.press("Shift+Tab")
                 expect(sidebar.locator("a").last).to_be_focused()
                 page.keyboard.press("Tab")
@@ -548,6 +679,30 @@ class CatalogBrowserTests(unittest.TestCase):
                 self.assert_no_horizontal_overflow(page, width)
                 page.close()
 
+    def test_mobile_drawer_shows_live_count_and_resets_filters_midpage(self):
+        page = self.open_page(375, 812, query="?sub=yes")
+        page.evaluate("window.scrollTo(0, 1000)")
+        expect(page.locator(".toolbar")).not_to_be_in_viewport()
+        page.locator(".open-drawer").click()
+        summary = page.locator(".drawer-summary")
+        count = summary.locator("[data-result-count]")
+        reset = summary.get_by_role("button", name="清除筛选")
+        expect(summary).to_be_visible()
+        expect(count).to_have_text(str(sum(bool(entry.get("subtitle_url")) for _, entry in self.records)))
+        self.choose(page, "language", "bilingual")
+        expected = sum(bool(entry.get("subtitle_url") and entry.get("extra") == "JPCH") for _, entry in self.records)
+        expect(count).to_have_text(str(expected))
+        expect(page.locator(".toolbar [data-result-count]")).to_have_text(str(expected))
+        expect(page.locator(".toolbar [data-reset]")).to_be_visible()
+        reset.click()
+        expect(count).to_have_text(str(len(self.records)))
+        self.assert_results(page, lambda e: True)
+        expect(page.locator("[data-reset]:visible")).to_have_count(0)
+        expect(page.locator(".sidebar")).to_have_attribute("aria-modal", "true")
+        expect(page.locator('.sidebar [data-option="group"][value="all"]')).to_be_focused()
+        self.assertEqual(urlsplit(page.url).query, "")
+        self.assert_no_horizontal_overflow(page, 375)
+
     def test_no_javascript_catalog_and_anchors(self):
         for width, height in ((1440, 900), (375, 812), (320, 740)):
             with self.subTest(width=width):
@@ -556,57 +711,59 @@ class CatalogBrowserTests(unittest.TestCase):
                 expect(page.locator(".entry:visible")).to_have_count(len(self.records))
                 expect(page.locator(".filter-panel")).to_be_hidden()
                 expect(page.locator("#catalog-guide")).to_be_hidden()
-                for link in page.locator("[data-guide-open]:visible").all():
-                    expect(link).to_have_attribute("href", re.compile(r"^https://github\.com/.*#注意事项$"))
-                    expect(link).not_to_have_attribute("aria-haspopup", "dialog")
+                expect(page.locator(".back-top")).to_be_hidden()
+                link = page.locator("footer [data-guide-open]:visible")
+                expect(link).to_have_attribute("href", re.compile(r"^https://github\.com/.*#注意事项$"))
+                expect(link).not_to_have_attribute("aria-haspopup", "dialog")
                 expect(page.locator(".nav-link:visible")).to_have_count(len({group for group, _ in self.records}))
                 page.locator('a[href="#category-live-action"]').click()
                 expect(page.locator("#category-live-action h3")).to_be_in_viewport()
                 self.assert_no_horizontal_overflow(page, width)
+                if width == 375 and (output := os.environ.get("CATALOG_SCREENSHOTS")):
+                    page.screenshot(path=Path(output) / "375x812-dark-no-js.png")
                 page.close()
         fallback = self.open_page(query="?lang=zh-Hant", deferred=False)
-        expect(fallback.locator(".quick-links [data-guide-open]:visible")).to_have_attribute(
+        expect(fallback.locator("footer [data-guide-open]:visible")).to_have_attribute(
             "href", re.compile(r"README_ZH-HANT\.md#注意事項$"))
 
-    def test_guide_opens_from_both_locations_and_restores_focus(self):
+    def test_guide_opens_from_footer_and_restores_focus(self):
         page = self.open_page(query="?lang=zh-Hans&q=Slow+Start")
-        masthead = page.locator(".quick-links a:visible")
+        opener = page.locator("footer [data-guide-open]:visible")
+        expect(page.locator("[data-guide-open]:visible")).to_have_count(1)
         expect(page.locator("footer")).to_contain_text("本组字幕基于 CC BY-NC-ND 4.0 协议授权", use_inner_text=True)
         dialog = page.get_by_role("dialog")
         expect(dialog).to_be_hidden()
-        masthead.last.click()
+        opener.click()
         close = dialog.get_by_role("button", name="关闭", exact=True)
         expect(dialog).to_have_accessible_name("注意事项")
         expect(close).to_be_focused()
         expect(dialog.get_by_role("heading", name="字幕存储说明")).to_be_visible()
+        expect(dialog.locator(".guide-preferences")).to_have_count(0)
         expect(dialog.locator("tbody tr")).to_have_count(9)
+        note = dialog.get_by_role("row", name=re.compile(r"^Web ver\. Done"))
+        expect(note).to_contain_text("也可能是 TV 合集", use_inner_text=True)
         packs = dialog.get_by_role("link", name="打包下载")
         expect(packs).to_have_attribute("href", re.compile(r"/releases/tag/subtitle_pkg$"))
-        dialog.locator('[data-option="lang"][value="zh-Hant"]').click()
-        dialog.locator('[data-option="theme"][value="dark"]').click()
+        page.keyboard.press("Escape")
+        expect(dialog).to_be_hidden()
+        expect(opener).to_be_focused()
+        expect(page.locator("[data-search]:visible")).to_have_value("Slow Start")
+        self.choose(page, "lang", "zh-Hant")
+        self.choose(page, "theme", "dark")
+        opener.click()
         expect(dialog).to_have_accessible_name("注意事項")
         expect(dialog.get_by_role("heading", name="字幕儲存說明")).to_be_visible()
         expect(dialog.get_by_role("link", name="查看原文")).to_have_attribute("href", re.compile(r"README_ZH-HANT\.md#注意事項$"))
         expect(dialog).to_have_css("background-color", "rgb(28, 24, 21)")
-        page.keyboard.press("Escape")
-        expect(dialog).to_be_hidden()
-        expect(masthead.last).to_be_focused()
-        expect(page.locator("[data-search]:visible")).to_have_value("Slow Start")
-        page.reload()
-        expect(page.locator("html")).to_have_attribute("lang", "zh-Hant")
-        footer_button = page.locator("footer [data-guide-open]:visible")
-        footer_button.click()
-        expect(dialog).to_be_visible()
         dialog.get_by_role("button", name="關閉", exact=True).click()
         expect(dialog).to_be_hidden()
-        expect(footer_button).to_be_focused()
+        expect(opener).to_be_focused()
 
     def test_guide_backdrop_closes_and_restores_focus(self):
         page = self.open_page()
-        opener = page.locator(".quick-links [data-guide-open]:visible")
+        opener = page.locator("footer [data-guide-open]:visible")
         dialog = page.get_by_role("dialog")
         opener.click()
-        dialog.locator('[data-option="lang"][value="zh-Hant"]').click()
         # Click the side border, where the event targets the dialog itself.
         bounds = dialog.bounding_box()
         page.mouse.click(bounds["x"] + 0.5, bounds["y"] + bounds["height"] / 2)
@@ -627,7 +784,9 @@ class CatalogBrowserTests(unittest.TestCase):
             (1440, 900, "zh-CN", "light"), (1440, 900, "zh-CN", "dark"),
             (1440, 900, "zh-TW", "light"), (1440, 900, "zh-TW", "dark"),
             (1920, 1080, "zh-CN", "light"), (1920, 1080, "zh-CN", "dark"),
-            (375, 812, "zh-CN", "light"), (320, 740, "zh-TW", "dark"),
+            (1366, 768, "zh-CN", "light"), (1366, 768, "zh-CN", "dark"),
+            (768, 1024, "zh-CN", "light"), (768, 1024, "zh-TW", "dark"),
+            (375, 812, "zh-CN", "light"), (375, 812, "zh-CN", "dark"), (320, 740, "zh-TW", "dark"),
         ):
             with self.subTest(width=width, locale=locale, color=color):
                 page = self.open_page(width, height, locale=locale, color_scheme=color)
@@ -647,11 +806,20 @@ class CatalogBrowserTests(unittest.TestCase):
                         page.screenshot(path=output / "1440x900-single.png")
                         page.locator("footer").scroll_into_view_if_needed()
                         page.screenshot(path=output / "1440x900-footer.png")
+                    if width == 1366:
+                        page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+                        expect(page.locator('.nav-link[href="#category-stage"]')).to_have_attribute("aria-current", "location")
+                        page.screenshot(path=output / f"{filename}-bottom.png")
+                    if width == 375:
+                        page.evaluate("window.scrollTo(0, 1000)")
+                        page.locator(".open-drawer").click()
+                        self.choose(page, "sub", "yes")
+                        page.screenshot(path=output / f"{filename}-drawer.png")
                     if width == 320:
                         page.locator(".open-drawer").click()
                         page.screenshot(path=output / "320x740-drawer.png")
                         page.keyboard.press("Escape")
-                        page.locator(".quick-links [data-guide-open]:visible").click()
+                        page.locator("footer [data-guide-open]:visible").click()
                         page.screenshot(path=output / "320x740-guide.png")
                 page.close()
 

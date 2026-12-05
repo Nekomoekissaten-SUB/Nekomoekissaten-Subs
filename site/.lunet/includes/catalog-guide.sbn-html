@@ -14,7 +14,6 @@
     <form method="dialog"><button class="guide-close" type="submit" data-aria="close" aria-label="{{ ui.close | html.escape }}" autofocus>×</button></form>
   </header>
   <div class="guide-body">
-    <div class="guide-preferences js-only">{{ segment "lang" }}{{ segment "theme" }}</div>
     <ul>
       {{ guide_items "notices" }}
       <li>{{ guide_text "unpackaged" }} {{ external "downgit" "guide-link" }}</li>

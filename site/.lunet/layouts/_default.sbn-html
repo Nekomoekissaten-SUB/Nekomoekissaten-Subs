@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f2ec" data-dark="#14110f">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23241d17' d='M9 1h14a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H5a4 4 0 0 1-4-4V9a8 8 0 0 1 8-8Z'/%3E%3Cpath transform='translate(4 4)' d='M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9Zm13 1h2a2 2 0 0 1 0 4h-2M3 21h16M7 6l1-3m4 3 1-3' fill='none' stroke='%23fffdf9' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <meta name="description" content="{{ site.data.ui.intro | html.escape }}">
   <title>{{ site.data.ui.heading | html.escape }} · {{ site.data.ui.brand | html.escape }}</title>
   <script>
@@ -26,6 +28,10 @@
       const theme = read("theme");
       const mode = root.dataset.themeMode = ["light", "dark"].includes(theme) ? theme : "auto";
       root.dataset.theme = mode === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : mode;
+      if (root.dataset.theme === "dark") {
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        themeColor.content = themeColor.dataset.dark;
+      }
       if (root.lang === "zh-Hant") {
         document.title = {{ (site.data.ui_hant.heading + " · " + site.data.ui_hant.brand) | object.to_json }};
         document.querySelector('meta[name="description"]').content = {{ site.data.ui_hant.intro | object.to_json }};
