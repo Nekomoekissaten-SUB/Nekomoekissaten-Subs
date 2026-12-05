@@ -1,39 +1,63 @@
 [[project]]
-title = "薬屋のひとりごと 3期 クール1"
+title = "药师少女的独语 / 药屋少女的呢喃 3期第1部分"
+title_ja = "薬屋のひとりごと 3期 クール1"
+title_en = "Kusuriya no Hitorigoto S3 Part 1"
 status = "Sync Update"
 extra = "JPCH"
 
 [[project]]
-title = "生徒会にも穴はある！"
+title = "学生会也有洞！"
+title_ja = "生徒会にも穴はある！"
+title_en = "Seitokai ni mo Ana wa Aru!"
 status = "Sync Update"
 extra = "JPCH"
 
 [[project]]
-title = "らんま 1/2（2024） 3期"
+title = "乱马 1/2（2024） 3期"
+title_ja = "らんま 1/2（2024） 3期"
+title_en = "Ranma ½ (2024) S3"
 status = "Sync Update"
 extra = "JPCH"
 
 [[project]]
-title = "佐々木とピーちゃん Season2"
+title = "佐佐木与文鸟小哔 第二季"
+title_ja = "佐々木とピーちゃん Season2"
+title_en = "Sasaki to Pii-chan S2"
 status = "Sync Update"
 extra = "JPCH"
 
 [[project]]
-title = "とある暗部の少女共棲"
+title = "某暗部的少女共栖"
+title_ja = "とある暗部の少女共棲"
+title_en = "Toaru Anbu no Item"
 status = "Sync Update"
 extra = "JPCH"
 
 [[project]]
-title = "サイバーパンク: エッジランナーズ シーズン2"
+title = "赛博浪客 / 赛博朋克 / 电驭叛客：边缘行者"
+title_ja = "サイバーパンク: エッジランナーズ シーズン2"
+title_en = "Cyberpunk Edgerunners 2"
+status = "Update Done"
+episodes = 10
+extra = "JPCH"
+
+[[project]]
+title = "你好，我是受心上人所托来做恋爱药的魔女。"
+title_ja = "どうも、好きな人に惚れ薬を依頼された魔女です。"
+title_en = "Horemajo"
 status = "Sync Update"
 extra = "JPCH"
 
 [[project]]
-title = "どうも、好きな人に惚れ薬を依頼された魔女です。"
+title = "被放逐的作弊赋予魔法师享受随心所欲的第二人生。~不只是武器，我还能赋予万物「强化点数」，且能照我的意思随时解除，其他人没问题吗？~"
+title_ja = "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。"
+title_en = "Chii Fuyo"
 status = "Sync Update"
 extra = "JPCH"
 
 [[project]]
-title = "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。"
+title = "世界最强魔女，始动 / 我独自看攻略"
+title_ja = "世界最強の魔女、始めました"
+title_en = "Sekai Saikyou no Majo, Hajimemashita"
 status = "Sync Update"
 extra = "JPCH"

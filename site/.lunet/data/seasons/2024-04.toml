@@ -117,7 +117,8 @@ extra = "JPCH"
 [[project]]
 title = "恋语轻唱"
 title_ja = "ささやくように恋を唄う"
-status = "Sync Update"
+title_en = "Sasayaku You ni Koi wo Utau"
+status = "In Production"
 extra = "JPCH"
 
 [[project]]

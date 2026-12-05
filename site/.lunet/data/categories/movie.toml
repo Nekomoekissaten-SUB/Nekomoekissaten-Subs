@@ -349,7 +349,7 @@ subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/t
 title = "寻找见习魔女"
 title_ja = "魔女見習いをさがして"
 title_en = "Looking for Magical Doremi / Majo Minarai wo Sagashite"
-status = "In Production"
+status = "ToDo"
 episodes = 1
 
 [[project]]
@@ -565,14 +565,6 @@ status = "BD ver. Done"
 episodes = 1
 subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Alice_Movie"
 extra = "JPCH"
-
-[[project]]
-title = "Virgin Punk Clockwork Girl"
-title_ja = "Virgin Punk Clockwork Girl"
-title_en = "Virgin Punk Clockwork Girl"
-status = "BD ver. Done"
-episodes = 1
-subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Virgin_Punk"
 
 [[project]]
 title = "绽放于巴黎之星 / 绽放的巴黎之星"

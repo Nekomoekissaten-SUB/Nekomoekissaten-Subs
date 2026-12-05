@@ -29,13 +29,13 @@ status = "Update Done"
 [[project]]
 title = "疑似后宫"
 title_ja = "疑似ハーレム"
-status = "In Production"
+status = "Maybe Dead"
 
 [[project]]
 title = "NieR: Automata Ver1.1a cour2"
 title_ja = "NieR: Automata Ver1.1a cour2"
 title_en = "NieR: Automata Ver1.1a cour2"
-status = "In Production"
+status = "Maybe Dead"
 
 [[project]]
 title = "这个世界漏洞百出"
@@ -65,25 +65,26 @@ subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/t
 extra = "JPCH"
 
 [[project]]
-title = "小市民シリーズ"
+title = "小市民系列"
 title_ja = "小市民シリーズ"
-status = "In Production"
+status = "Update Done"
 extra = "JPCH"
 
 [[project]]
 title = "神之塔 2期"
 title_ja = "神之塔 2期"
-status = "Sync Update"
+status = "Update Done"
 
 [[project]]
-title = "しかのこのこのここしたんたん"
+title = "鹿乃子乃子乃子虎视眈眈"
 title_ja = "しかのこのこのここしたんたん"
+title_en = "Shikanoko Nokonoko Koshitantan"
 status = "Update Done"
 
 [[project]]
 title = "菜なれ花なれ"
 title_ja = "菜なれ花なれ"
-status = "In Production"
+status = "Maybe Dead"
 extra = "JPCH"
 
 [[project]]
@@ -122,13 +123,13 @@ extra = "JPCH"
 [[project]]
 title = "战国妖狐 千魔混沌篇"
 title_ja = "戦国妖狐　千魔混沌編"
-status = "In Production"
+status = "Maybe Dead"
 extra = "JPCH"
 
 [[project]]
 title = "黄昏失焦"
 title_ja = "黄昏アウトフォーカス"
-status = "In Production"
+status = "Maybe Dead"
 extra = "JPCH"
 
 [[project]]

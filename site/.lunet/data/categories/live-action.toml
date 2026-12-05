@@ -14,3 +14,11 @@ status = "BD ver. Done"
 episodes = 1
 subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Haken_Anime"
 extra = "JPCH"
+
+[[project]]
+title = "有人提到我吗？"
+title_ja = "俺のこと、なんか言ってた？"
+title_en = "Ore no Koto Nanka Itteta?"
+status = "Update Done"
+episodes = 8
+extra = "JPCH"

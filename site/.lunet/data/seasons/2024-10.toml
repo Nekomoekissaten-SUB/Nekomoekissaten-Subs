@@ -28,7 +28,7 @@ extra = "JPCH"
 [[project]]
 title = "偶像大师 闪耀色彩 2期"
 title_ja = "アイドルマスター シャイニーカラーズ 2nd Season"
-status = "In Production"
+status = "Dead"
 extra = "JPCH"
 
 [[project]]
@@ -57,7 +57,7 @@ status = "Update Done"
 title = "LoveLive! 超级明星!! 3期"
 title_ja = "ラブライブ！スーパースター!! 3期"
 title_en = "LoveLive! Superstar!! S3"
-status = "In Production"
+status = "Dead"
 extra = "JPCH"
 
 [[project]]
@@ -72,4 +72,4 @@ extra = "JPCH"
 [[project]]
 title = "平凡职业成就世界最强 3期"
 title_ja = "ありふれた職業で世界最強 season 3"
-status = "ToDo"
+status = "Maybe Dead"
