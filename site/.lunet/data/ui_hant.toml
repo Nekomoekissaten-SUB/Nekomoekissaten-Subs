@@ -85,9 +85,9 @@ JPCH = "中日雙語"
 
 [categories]
 tv-old = "早期 TV"
-ova-tv = "TV 衍生 OVA / ONA"
+ova-tv = "TV 衍生 OVA"
 ova-original = "原創 OVA"
-movie = "劇場版 / 電影"
+movie = "劇場版"
 live-action = "真人影視"
 stage = "舞台劇"
 uncategorized = "未分類"
@@ -97,9 +97,9 @@ uncategorized = "未分類"
 "Maybe" = { label = "也許製作", group = "plan", tone = "plan" }
 "Sync Update" = { label = "同步更新", group = "ongoing", tone = "sync" }
 "In Production" = { label = "製作中", group = "ongoing", tone = "ongoing" }
-"Update Done" = { label = "更新完成但未合集", group = "done", tone = "update" }
-"Web ver. Done" = { label = "已完成 Web 合集", group = "done", tone = "done", note = "也可能是 TV 合集" }
-"BD ver. Done" = { label = "已完成 BD 合集", group = "done", tone = "bd", note = "也可能是 DVD 合集" }
+"Update Done" = { label = "未合集", group = "done", tone = "update" }
+"Web ver. Done" = { label = "Web 合集", group = "done", tone = "done", note = "也可能是 TV 合集" }
+"BD ver. Done" = { label = "BD 合集", group = "done", tone = "bd", note = "也可能是 DVD 合集" }
 "Maybe Dead" = { label = "也許不會再製作", group = "dead", tone = "dead" }
 "Dead" = { label = "不會繼續製作", group = "dead", tone = "dead" }
 
