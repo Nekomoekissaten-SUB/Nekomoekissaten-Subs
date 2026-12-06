@@ -641,6 +641,24 @@ class CatalogBrowserTests(unittest.TestCase):
             "Noto Sans CJK JP", "sans-serif",
         ])
 
+    def test_type_scale_uses_eight_steps(self):
+        allowed = {11, 12, 13, 14, 15, 17, 20, 28}
+        for width, height in ((1440, 900), (375, 812)):
+            with self.subTest(width=width):
+                page = self.open_page(width, height)
+                sizes = page.evaluate("""() => {
+                  const sizes = new Set();
+                  for (const el of document.querySelectorAll('body *')) {
+                    const hasText = [...el.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+                    if (hasText && !el.closest('.sr-only') && el.getClientRects().length) {
+                      sizes.add(parseFloat(getComputedStyle(el).fontSize));
+                    }
+                  }
+                  return [...sizes].sort((a, b) => a - b);
+                }""")
+                self.assertLessEqual(set(sizes), allowed, sizes)
+                page.close()
+
     def test_status_pills_use_neutral_chips_with_four_tones(self):
         themes = {
             "light": {"ink": "rgb(36, 29, 23)", "border": "rgb(229, 221, 209)",
