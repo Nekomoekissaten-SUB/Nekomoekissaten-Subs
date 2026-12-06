@@ -254,6 +254,20 @@ class CatalogBrowserTests(unittest.TestCase):
         page.set_viewport_size({"width": 1440, "height": 900})
         expect(row.locator(".expand-toggle")).to_be_hidden()
 
+    def test_motion_follows_the_reduced_motion_preference(self):
+        for motion, duration, animation in (("no-preference", "0.15s", "guide-in"), ("reduce", "0s", "none")):
+            with self.subTest(motion=motion):
+                page = self.open_page(motion=motion)
+                expect(page.locator('.nav-link[href="#season-2026-07"]')).to_have_css(
+                    "transition-duration", re.compile(rf"^{re.escape(duration)}"))
+                expect(page.locator(".backdrop")).to_have_css(
+                    "animation-name", "backdrop-in" if motion == "no-preference" else "none")
+                dialog = page.locator("#catalog-guide")
+                expect(dialog).to_have_css("animation-name", "none")
+                page.locator("footer [data-guide-open]:visible").click()
+                expect(dialog).to_have_css("animation-name", animation)
+                page.close()
+
     def test_single_line_chevron_follows_hover_and_focus(self):
         page = self.open_page(storage={"density": "single"})
         row = page.locator('.entry[data-title-hans="葬送的芙莉莲"]')

@@ -343,11 +343,21 @@ footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
   .guide-body { padding-inline: .75rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .nav-link, .nav-link small, .segment button, .fine-options button, .status-toggle, .quick-links a, .guide-launch a,
+  .subtitle, .entry, .chip, .reset, .open-drawer, .close-drawer, .guide-close, .back-top, .copyright, .guide-body a,
+  .search-box input, .expand-toggle {
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, opacity .15s ease;
+  }
+  .backdrop { animation: backdrop-in .18s ease-out; }
+  #catalog-guide[open] { animation: guide-in .2s ease-out; }
+  #catalog-guide::backdrop { animation: backdrop-in .2s ease-out; }
   .catalog-group.jump-target .group-heading h3 { animation: catalog-arrival .9s ease-out; }
   @keyframes catalog-arrival {
     0%, 18% { background: var(--accent-soft); box-shadow: 0 0 0 .26rem var(--accent-soft), 0 0 .8rem var(--accent-border); }
     100% { background: transparent; box-shadow: 0 0 0 .26rem transparent, 0 0 .8rem transparent; }
   }
+  @keyframes backdrop-in { from { opacity: 0; } }
+  @keyframes guide-in { from { opacity: 0; transform: translateY(.5rem) scale(.98); } }
 }
 @media (hover: hover) and (pointer: fine) {
   .entry:not(:hover):not(:focus-within) .expand-toggle:not([aria-expanded="true"]) { opacity: 0; }
