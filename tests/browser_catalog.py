@@ -254,6 +254,23 @@ class CatalogBrowserTests(unittest.TestCase):
         page.set_viewport_size({"width": 1440, "height": 900})
         expect(row.locator(".expand-toggle")).to_be_hidden()
 
+    def test_single_line_chevron_follows_hover_and_focus(self):
+        page = self.open_page(storage={"density": "single"})
+        row = page.locator('.entry[data-title-hans="葬送的芙莉莲"]')
+        toggle = row.locator(".expand-toggle")
+        row.scroll_into_view_if_needed()
+        page.mouse.move(5, 5)
+        expect(toggle).to_have_css("opacity", "0")
+        row.hover()
+        expect(toggle).to_have_css("opacity", "1")
+        page.mouse.move(5, 5)
+        toggle.focus()
+        expect(toggle).to_have_css("opacity", "1")
+        toggle.press("Enter")
+        expect(toggle).to_have_attribute("aria-expanded", "true")
+        page.mouse.move(5, 5)
+        expect(toggle).to_have_css("opacity", "1")
+
     def test_title_drag_selects_text_in_both_densities(self):
         name = "葬送的芙莉莲"
         for density in ("multi", "single"):

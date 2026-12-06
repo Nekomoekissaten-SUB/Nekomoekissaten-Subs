@@ -349,4 +349,7 @@ footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
     100% { background: transparent; box-shadow: 0 0 0 .26rem transparent, 0 0 .8rem transparent; }
   }
 }
+@media (hover: hover) and (pointer: fine) {
+  .entry:not(:hover):not(:focus-within) .expand-toggle:not([aria-expanded="true"]) { opacity: 0; }
+}
 @media (prefers-reduced-motion: reduce) { .drawer-animated .sidebar { transition: none; } }
