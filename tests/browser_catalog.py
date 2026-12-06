@@ -46,6 +46,17 @@ class CatalogBrowserTests(unittest.TestCase):
             for path in (SITE / "data" / folder).glob("*.toml"):
                 for entry in tomllib.loads(path.read_text(encoding="utf-8"))["project"]:
                     cls.records.append((f"{prefix}-{path.stem}", entry))
+        cls.vocabulary = tomllib.loads((SITE / "data" / "ui.toml").read_text(encoding="utf-8"))
+        cls.vocabulary_hant = tomllib.loads((SITE / "data" / "ui_hant.toml").read_text(encoding="utf-8"))
+        # The generator is optional for a direct build, which then falls back to the original titles.
+        generated = SITE / "data" / "titles_zh_hant.toml"
+        cls.generated_titles = tomllib.loads(generated.read_text(encoding="utf-8")).get("translations", {}) \
+            if generated.is_file() else {}
+
+    def traditional_title(self, japanese_title):
+        """Title a row with this Japanese alias shows under zh-Hant."""
+        entry = next(entry for _, entry in self.records if entry.get("title_ja") == japanese_title)
+        return entry.get("title_zh_hant") or self.generated_titles.get(entry["title"], entry["title"])
 
     def open_page(self, width=1440, height=900, javascript=True, query="", motion="reduce",
                   locale="zh-CN", color_scheme="light", deferred=True, storage=None, device_scale_factor=1):
@@ -142,13 +153,16 @@ class CatalogBrowserTests(unittest.TestCase):
                     and entry.get("collaborator") == "Airota" and entry.get("subtitle_url"))
 
         self.assert_results(page, match)
+        expect(page.locator(".entry:visible .state").first).to_have_text(
+            self.vocabulary["status"]["BD ver. Done"]["label"])
         shared = page.url
         self.assertEqual(parse_qs(urlsplit(shared).query)["source"], ["shared"])
         self.choose(page, "lang", "zh-Hant")
         self.assertEqual(page.url, shared)
         self.assert_results(page, match)
         expect(page.locator(".group-nav")).to_contain_text("動畫電影 / OVA", use_inner_text=True)
-        expect(page.locator(".entry:visible .state").first).to_have_text("已完成 BD 合集")
+        expect(page.locator(".entry:visible .state").first).to_have_text(
+            self.vocabulary_hant["status"]["BD ver. Done"]["label"])
         expect(page.locator(".entry:visible .title").filter(has_text="魔法少女奈")).to_contain_text("奈葉", use_inner_text=True)
         expect(page.locator("[data-control=language]")).to_have_attribute("aria-label", "字幕語言")
         page.reload()
@@ -361,7 +375,9 @@ class CatalogBrowserTests(unittest.TestCase):
         self.choose(page, "lang", "zh-Hant")
         expect(row.locator(".title")).to_contain_text("乾物妹", use_inner_text=True)
         search.fill("薬屋のひとりごと 3期")
-        expect(row.locator(".title")).to_contain_text("薬屋のひとりごと 3期 クール1", use_inner_text=True)
+        expect(row.locator(".aliases [lang=ja]")).to_contain_text("薬屋のひとりごと 3期 クール1")
+        expect(row.locator(".title")).to_contain_text(
+            self.traditional_title("薬屋のひとりごと 3期 クール1"), use_inner_text=True)
         search.fill("!no matching project!")
         expect(page.locator("[data-empty]")).to_be_visible()
         page.keyboard.press("Escape")
@@ -811,11 +827,22 @@ class CatalogBrowserTests(unittest.TestCase):
         expect(row.locator(".no-subtitle")).to_be_visible()
         expect(row.locator(".no-subtitle")).to_have_text("—")
         page.evaluate("document.fonts.ready.then(() => true)")
+        # The card gives the title the whole row minus the status chip, unlike the five-column table.
+        title_column = row.evaluate("el => parseFloat(getComputedStyle(el).gridTemplateColumns)")
+        self.assertGreaterEqual(title_column, 400)
         clipped = page.locator(".title-text").evaluate_all("""titles => titles.filter(title => {
           const rect = title.getBoundingClientRect();
           return rect.height && rect.top >= 0 && rect.top < innerHeight && title.scrollWidth > title.clientWidth;
-        }).map(title => title.innerText)""")
-        self.assertEqual(clipped, [])
+        }).map(title => title.closest('.entry').dataset.titleHans)""")
+        # A title longer than the card is truncated by design; it must stay expandable to its full text.
+        for title in clipped:
+            with self.subTest(title=title):
+                title_text = page.locator(f'.entry[data-title-hans="{title}"] .title-text')
+                toggle = page.locator(f'.entry[data-title-hans="{title}"] .expand-toggle')
+                expect(toggle).to_be_visible()
+                toggle.click()
+                expect(toggle).to_have_attribute("aria-expanded", "true")
+                self.assertFalse(title_text.evaluate("el => el.scrollWidth > el.clientWidth"))
         self.assert_no_horizontal_overflow(page, 768)
         page.set_viewport_size({"width": 959, "height": 1024})
         expect(label).to_be_hidden()
