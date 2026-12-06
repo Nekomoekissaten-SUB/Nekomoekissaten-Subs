@@ -167,7 +167,7 @@ h1 { font-size: clamp(1.32rem, 2vw, 1.8rem); font-weight: 700; line-height: 1.15
 .quick-links .storage-link { border-color: var(--accent-border); color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 .quick-links a:not(.storage-link) { border-color: var(--border); }
 .quick-links a:hover, .guide-launch a:hover { border-color: var(--accent-border); color: var(--accent); background: var(--surface); }
-.toolbar { display: flex; align-items: center; min-height: 2.75rem; gap: .65rem; border-block: 1px solid var(--border); border-block-end-color: var(--border-strong); background: var(--bg); }
+.toolbar { display: flex; align-items: center; min-height: 2.75rem; gap: .65rem; border-block-end: 1px solid var(--border-strong); background: var(--bg); }
 .enhanced .toolbar { position: sticky; z-index: 2; top: 0; }
 .toolbar.stuck { box-shadow: var(--toolbar-shadow); }
 .results { flex: none; color: var(--muted); font-size: .8rem; }

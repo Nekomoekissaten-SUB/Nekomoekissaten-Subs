@@ -497,6 +497,13 @@ class CatalogBrowserTests(unittest.TestCase):
         self.assertEqual(page.evaluate("window.scrollY"), y)
         self.assert_no_horizontal_overflow(page, 1366)
 
+    def test_toolbar_keeps_only_its_bottom_rule(self):
+        page = self.open_page()
+        toolbar = page.locator(".toolbar")
+        expect(toolbar).to_have_css("border-top-width", "0px")
+        expect(toolbar).to_have_css("border-bottom-width", "1px")
+        expect(toolbar).to_have_css("border-bottom-color", "rgb(208, 196, 179)")
+
     def test_back_to_top_visibility_and_focus(self):
         page = self.open_page(motion="no-preference")
         button = page.locator(".back-top")
