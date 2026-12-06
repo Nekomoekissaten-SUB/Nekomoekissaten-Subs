@@ -87,6 +87,7 @@ a { color: var(--accent); text-underline-offset: .2em; }
 button, input { font: inherit; border-radius: var(--radius-sm); }
 button { color: inherit; cursor: pointer; background: transparent; border: 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { color: var(--ink); background: var(--hit-bg); }
 [hidden], dialog:not([open]), html:not(.enhanced) .js-only, html[lang="zh-Hant"] .sc, html:not([lang="zh-Hant"]) .tc { display: none !important; }
 .sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip:focus { position: fixed; inset: .5rem auto auto .5rem; z-index: 10; padding: .5rem; background: var(--surface); }

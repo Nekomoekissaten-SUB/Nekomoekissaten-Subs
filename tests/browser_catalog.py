@@ -497,6 +497,22 @@ class CatalogBrowserTests(unittest.TestCase):
         self.assertEqual(page.evaluate("window.scrollY"), y)
         self.assert_no_horizontal_overflow(page, 1366)
 
+    def test_text_selection_uses_the_theme_highlight(self):
+        for color, expected in (("light", "rgb(250, 230, 163)"), ("dark", "rgb(98, 74, 31)")):
+            with self.subTest(color=color):
+                page = self.open_page(color_scheme=color)
+                selected = page.evaluate("""() => {
+                  const title = document.querySelector('.entry .title-text');
+                  const range = document.createRange();
+                  range.selectNodeContents(title);
+                  const selection = getSelection();
+                  selection.removeAllRanges();
+                  selection.addRange(range);
+                  return getComputedStyle(title, '::selection').backgroundColor;
+                }""")
+                self.assertEqual(selected, expected)
+                page.close()
+
     def test_toolbar_keeps_only_its_bottom_rule(self):
         page = self.open_page()
         toolbar = page.locator(".toolbar")
