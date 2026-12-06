@@ -830,22 +830,33 @@ class CatalogBrowserTests(unittest.TestCase):
         # The card gives the title the whole row minus the status chip, unlike the five-column table.
         title_column = row.evaluate("el => parseFloat(getComputedStyle(el).gridTemplateColumns)")
         self.assertGreaterEqual(title_column, 400)
-        clipped = page.locator(".title-text").evaluate_all("""titles => titles.filter(title => {
-          const rect = title.getBoundingClientRect();
-          return rect.height && rect.top >= 0 && rect.top < innerHeight && title.scrollWidth > title.clientWidth;
-        }).map(title => title.closest('.entry').dataset.titleHans)""")
-        # A title longer than the card is truncated by design; it must stay expandable to its full text.
-        for title in clipped:
-            with self.subTest(title=title):
-                title_text = page.locator(f'.entry[data-title-hans="{title}"] .title-text')
-                toggle = page.locator(f'.entry[data-title-hans="{title}"] .expand-toggle')
-                expect(toggle).to_be_visible()
-                toggle.click()
-                expect(toggle).to_have_attribute("aria-expanded", "true")
-                self.assertFalse(title_text.evaluate("el => el.scrollWidth > el.clientWidth"))
+
+        def clipped_titles():
+            return page.locator(".title-text").evaluate_all("""titles => titles.filter(title => {
+              const rect = title.getBoundingClientRect();
+              return rect.height && rect.top >= 0 && rect.top < innerHeight && title.scrollWidth > title.clientWidth;
+            }).map(title => title.closest('.entry').dataset.titleHans)""")
+
+        longest = max((entry["title"] for _, entry in self.records), key=len)
+        title_text = page.locator(f'.entry[data-title-hans="{longest}"] .title-text')
+        toggle = page.locator(f'.entry[data-title-hans="{longest}"] .expand-toggle')
+        # Multi-line cards wrap a long title instead of truncating it.
+        title_text.scroll_into_view_if_needed()
+        self.assertFalse(title_text.evaluate("el => el.scrollWidth > el.clientWidth"))
+        self.assertGreaterEqual(title_text.bounding_box()["height"], 40)
+        self.assertEqual(clipped_titles(), [])
         self.assert_no_horizontal_overflow(page, 768)
+        # Single-line cards keep truncating, and a truncated title stays expandable to its full text.
+        self.choose(page, "density", "single")
+        self.assertTrue(title_text.evaluate("el => el.scrollWidth > el.clientWidth"))
+        expect(toggle).to_be_visible()
+        toggle.click()
+        expect(toggle).to_have_attribute("aria-expanded", "true")
+        self.assertFalse(title_text.evaluate("el => el.scrollWidth > el.clientWidth"))
+        self.choose(page, "density", "multi")
         page.set_viewport_size({"width": 959, "height": 1024})
         expect(label).to_be_hidden()
+        self.assertEqual(clipped_titles(), [])
         page.set_viewport_size({"width": 960, "height": 1024})
         expect(label).to_be_visible()
         expect(page.locator(".open-drawer")).to_be_hidden()

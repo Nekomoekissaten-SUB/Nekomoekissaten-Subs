@@ -333,6 +333,10 @@ footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
   .subtitle, .no-subtitle { grid-area: 3 / 2; justify-self: end; }
   .subtitle { min-height: 1.95rem; padding-inline: .55rem; }
 }
+@media (min-width: 48rem) and (max-width: 59.999rem) {
+  /* A tablet card is wide enough to wrap a long title instead of truncating it. */
+  :root:not([data-density="single"]) .title-text { overflow-wrap: anywhere; white-space: normal; }
+}
 @media (max-width: 47.999rem) {
   :root { --gutter: .75rem; }
   .quick-links { width: 100%; justify-content: space-between; gap: .15rem; }
