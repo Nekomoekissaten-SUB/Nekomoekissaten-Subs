@@ -616,6 +616,11 @@ class CatalogBrowserTests(unittest.TestCase):
         bilingual, collaborator = [tag.bounding_box() for tag in row.locator(".tags > span").all()]
         self.assertAlmostEqual(bilingual["y"], collaborator["y"], delta=1)
         self.assertAlmostEqual(bilingual["height"], collaborator["height"], delta=1)
+        # Tags, status and the subtitle button share one pill size.
+        for selector in (".tags > span", ".state", ".subtitle"):
+            expect(group.locator(selector).first).to_have_css("font-size", "12px")
+        heights = [bilingual["height"], row.locator(".state").bounding_box()["height"], link["height"]]
+        self.assertEqual(len({round(height, 1) for height in heights}), 1, heights)
         self.choose(page, "lang", "zh-Hant")
         expect(labels).to_have_text(["集數", "標籤", "狀態", "字幕"], use_inner_text=True)
 
