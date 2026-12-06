@@ -33,7 +33,7 @@
       <div class="names">
         <div class="title">
           <button class="expand-toggle" type="button" hidden aria-expanded="false" aria-labelledby="{{ row_id }}">
-            <span class="chevron" aria-hidden="true">▸</span>
+            <span class="chevron" aria-hidden="true"></span>
           </button>
           <span class="title-text" id="{{ row_id }}">{{ localized entry.title hant_title }}</span>
         </div>

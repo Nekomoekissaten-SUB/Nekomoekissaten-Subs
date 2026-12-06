@@ -201,7 +201,7 @@
       chip.className = "chip";
       chip.dataset.remove = key;
       chip.value = value;
-      chip.textContent = label + " ×";
+      chip.textContent = label;
       chip.setAttribute("aria-label", ui.remove + " " + label);
       fragment.append(chip);
     }

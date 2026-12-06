@@ -176,7 +176,7 @@ class CatalogBrowserTests(unittest.TestCase):
         self.choose(page, "status", "Update Done")
         expect(page.locator('.chip[data-remove="group"]')).to_have_count(0)
         page.locator('.chip[data-remove="status"]').click()
-        expect(page.locator('.chip[data-remove="group"]')).to_have_text("已完成 ×")
+        expect(page.locator('.chip[data-remove="group"]')).to_have_text("已完成")
         self.assert_results(page, lambda e: e["status"] in {"Update Done", "Web ver. Done", "BD ver. Done"})
         self.choose(page, "status", "Update Done")
         self.choose(page, "group", "plan")
@@ -568,6 +568,39 @@ class CatalogBrowserTests(unittest.TestCase):
                          "The catalog contains an external-link arrow")
         self.assertTrue(page.locator('a[href^="http"]').evaluate_all("""links => links.every(a =>
             a.target === '_blank' && a.relList.contains('noopener') && a.relList.contains('noreferrer'))"""))
+
+    def test_icons_render_as_masked_svg(self):
+        page = self.open_page(storage={"density": "single"})
+        page.evaluate("window.scrollTo(0, 480)")
+
+        def styles(selector, pseudo, *properties):
+            return page.locator(selector).first.evaluate(
+                """(el, [pseudo, properties]) => {
+                    const computed = getComputedStyle(el, pseudo);
+                    return properties.map(property => computed[property]);
+                }""", [pseudo, list(properties)])
+
+        def assert_masked(selector, pseudo, size=None):
+            mask_image, width, height = styles(selector, pseudo, "maskImage", "width", "height")
+            self.assertTrue(mask_image.startswith('url("data:image/svg+xml,'), f"{selector} has no SVG mask: {mask_image}")
+            if size:
+                self.assertEqual((width, height), (size, size), selector)
+
+        # The glyphs are gone from the markup; titles may still contain a multiplication sign.
+        for selector in (".chevron", ".caret", ".close-drawer", ".guide-close"):
+            expect(page.locator(selector).first).to_have_text("")
+        assert_masked(".entry .expand-toggle:visible .chevron", None, "10px")
+        page.locator('[data-option="group"][value="done"]').click()
+        assert_masked(".active-filters .chip", "::after", "10px")
+        page.locator(".toolbar [data-reset]").click()
+        assert_masked("[data-show-status] .caret", None, "9px")
+        assert_masked(".back-top", "::before", "16px")
+        page.set_viewport_size({"width": 375, "height": 812})
+        page.locator(".open-drawer").click()
+        assert_masked(".close-drawer", "::before", "16px")
+        page.keyboard.press("Escape")
+        page.locator("footer [data-guide-open]:visible").click()
+        assert_masked(".guide-close", "::before", "16px")
 
     def test_japanese_alias_font_stack(self):
         page = self.open_page()

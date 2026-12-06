@@ -85,7 +85,7 @@ title: 字幕项目目录
 </header>
 <div class="shell">
   <aside class="sidebar" id="sidebar" aria-labelledby="nav-title" tabindex="-1">
-    <div class="brand sidebar-brand">{{ identity }}<button class="close-drawer js-only" type="button" data-aria="close" aria-label="{{ ui.close }}">×</button></div>
+    <div class="brand sidebar-brand">{{ identity }}<button class="close-drawer js-only" type="button" data-aria="close" aria-label="{{ ui.close }}"></button></div>
     <div class="sidebar-search">{{ search_box }}</div>
     <section class="filter-panel js-only" aria-labelledby="status-heading">
       <div class="drawer-summary">
@@ -94,7 +94,7 @@ title: 字幕项目目录
       </div>
       <h2 id="status-heading">{{ text "status_heading" }}</h2>
       {{ segment "group" }}
-      <button type="button" class="status-toggle" data-show-status aria-controls="status-options" aria-expanded="false">{{ text "status_detail" }} <span aria-hidden="true">▾</span></button>
+      <button type="button" class="status-toggle" data-show-status aria-controls="status-options" aria-expanded="false">{{ text "status_detail" }} <span class="caret" aria-hidden="true"></span></button>
       <div class="fine-options" id="status-options" role="group" aria-label="{{ ui.status_detail }}" data-aria="status_detail" hidden>
         {{~ for key in (object.keys ui.status) ~}}
         {{~ state = ui.status[key] ~}}
@@ -147,7 +147,7 @@ title: 字幕项目目录
       <a class="copyright" href="{{ ui.links.license.url | html.escape }}" target="_blank" rel="noopener noreferrer">{{ text "copyright" }}</a>
       {{ readme_link true }}
     </footer>
-    <button type="button" class="back-top js-only" data-aria="back_to_top" aria-label="{{ ui.aria.back_to_top | html.escape }}" hidden><span aria-hidden="true">↑</span><span class="back-top-label">{{ text "back_to_top" }}</span></button>
+    <button type="button" class="back-top js-only" data-aria="back_to_top" aria-label="{{ ui.aria.back_to_top | html.escape }}" hidden><span class="back-top-label">{{ text "back_to_top" }}</span></button>
   </main>
 </div>
 <div class="backdrop" hidden></div>
