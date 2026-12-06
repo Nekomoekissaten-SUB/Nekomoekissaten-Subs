@@ -152,7 +152,7 @@ h1, h2, h3, p { margin: 0; }
 .nav-link[aria-disabled="true"] { opacity: .52; cursor: default; }
 .year-links { display: grid; grid-template-columns: 2.2rem 1.15fr repeat(3, 1fr); align-items: center; gap: .15rem; padding-block: .1rem; }
 .year-links strong { color: var(--muted); font-size: .74rem; font-variant-numeric: tabular-nums; }
-.year-links .nav-link { justify-content: center; gap: .16rem; padding-inline: .1rem; border-color: var(--border); font-size: .73rem; white-space: nowrap; }
+.year-links .nav-link { justify-content: center; gap: .16rem; padding-inline: .1rem; border-color: transparent; font-size: .73rem; white-space: nowrap; }
 .year-links small { display: inline-grid; place-items: center; min-width: 1.12rem; height: 1.12rem; padding-inline: .14rem; border: 1px solid transparent; border-radius: var(--radius-pill); color: var(--muted); background: var(--surface-2); font-size: .65rem; line-height: 1; }
 :where(.year-links) .nav-link:not(:where([aria-disabled="true"])):hover, .fine-options button:hover { border-color: var(--border-strong); background: var(--surface); }
 .nav-link[aria-current="location"], .fine-options button[aria-pressed="true"], .chip { border-color: var(--accent-border); color: var(--accent); background: var(--accent-soft); }

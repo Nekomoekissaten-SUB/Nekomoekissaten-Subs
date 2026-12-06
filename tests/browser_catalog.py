@@ -452,6 +452,12 @@ class CatalogBrowserTests(unittest.TestCase):
         expect(october.locator("span")).to_have_text("10月")
         expect(october.locator("small")).to_have_css("border-radius", "999px")
         expect(october).to_have_attribute("title", re.compile(r"^2026 年 10 月 · \d+ 条作品$"))
+        # Season cells are borderless until hovered or current.
+        july = page.locator('.nav-link[href="#season-2026-07"]')
+        expect(july).to_have_css("border-top-color", "rgba(0, 0, 0, 0)")
+        july.hover()
+        expect(july).to_have_css("border-top-color", "rgb(208, 196, 179)")
+        expect(october).to_have_css("border-top-color", "rgb(230, 199, 176)")
         targets = page.locator(".nav-link").evaluate_all("links => links.map(a => a.hash.slice(1))")
         self.assertEqual(targets, page.locator(".catalog-group").evaluate_all("groups => groups.map(g => g.id)"))
         self.assertEqual(targets[-6:], ["category-tv-old", "category-movie", "category-ova-tv", "category-ova-original",
