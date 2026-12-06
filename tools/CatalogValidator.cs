@@ -6,7 +6,7 @@ static class CatalogValidator
     private static readonly HashSet<string> TextFields = ["title", "title_zh_hant", "title_ja", "title_en", "collaborator"];
     private static readonly HashSet<string> ProjectFields = [.. TextFields, "status", "episodes", "subtitle_url", "extra"];
     private static readonly HashSet<string> StatusGroups = ["done", "ongoing", "plan", "dead"];
-    private static readonly HashSet<string> StatusTones = ["bd", "done", "update", "sync", "ongoing", "plan", "dead"];
+    private static readonly HashSet<string> StatusTones = ["done", "ongoing", "plan", "dead"];
     private static readonly string[] GuideText = ["license_heading", "storage_heading", "status_heading", "status_code",
         "status_note", "unpackaged", "feedback", "storage_intro", "package_types", "naming"];
     private static readonly HashSet<string> GuideLists = ["notices", "license_terms", "package_name", "package_exceptions"];

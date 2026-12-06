@@ -546,6 +546,36 @@ class CatalogBrowserTests(unittest.TestCase):
             "Noto Sans CJK JP", "sans-serif",
         ])
 
+    def test_status_pills_use_neutral_chips_with_four_tones(self):
+        themes = {
+            "light": {"ink": "rgb(36, 29, 23)", "border": "rgb(229, 221, 209)",
+                      "dots": {"done": "rgb(47, 100, 48)", "ongoing": "rgb(146, 84, 12)",
+                               "plan": "rgb(99, 81, 123)", "dead": "rgb(99, 87, 81)"}},
+            "dark": {"ink": "rgb(244, 237, 230)", "border": "rgb(49, 41, 35)",
+                     "dots": {"done": "rgb(166, 218, 153)", "ongoing": "rgb(243, 198, 119)",
+                              "plan": "rgb(205, 182, 229)", "dead": "rgb(199, 184, 176)"}},
+        }
+        for color, theme in themes.items():
+            with self.subTest(color=color):
+                page = self.open_page(color_scheme=color)
+                pills = page.locator(".entry .state").evaluate_all("""states => states.map(state => ({
+                    tone: state.dataset.tone,
+                    group: state.closest('.entry').dataset.statusGroup,
+                    color: getComputedStyle(state).color,
+                    background: getComputedStyle(state).backgroundColor,
+                    border: getComputedStyle(state).borderTopColor,
+                    dot: getComputedStyle(state, '::before').backgroundColor,
+                }))""")
+                self.assertEqual(len(pills), len(self.records))
+                self.assertEqual({pill["tone"] for pill in pills}, set(theme["dots"]))
+                for pill in pills:
+                    self.assertEqual(pill["tone"], pill["group"])
+                    self.assertEqual(pill["color"], theme["ink"])
+                    self.assertEqual(pill["background"], "rgba(0, 0, 0, 0)")
+                    self.assertEqual(pill["border"], theme["border"])
+                    self.assertEqual(pill["dot"], theme["dots"][pill["tone"]])
+                page.close()
+
     def test_desktop_catalog_columns(self):
         page = self.open_page()
         group = page.locator("#season-2023-10")

@@ -107,7 +107,7 @@ public sealed class CatalogValidationTests : IDisposable
         WriteLabels(labels.Replace("group = \"done\"", "group = \"typo\""), labels.Replace("tone = \"done\"", "tone = \"unknown\""));
         AssertErrors("ui.toml / status.Done.group: unknown value", "ui_hant.toml / status.Done.tone: unknown value");
 
-        WriteLabels(labels, labels.Replace("tone = \"done\"", "tone = \"bd\""));
+        WriteLabels(labels, labels.Replace("tone = \"done\"", "tone = \"plan\""));
         AssertErrors("status.Done.tone: locale metadata differs");
     }
 

@@ -95,11 +95,11 @@ uncategorized = "未分类"
 [status]
 "ToDo" = { label = "计划制作", group = "plan", tone = "plan" }
 "Maybe" = { label = "也许制作", group = "plan", tone = "plan" }
-"Sync Update" = { label = "同步更新", group = "ongoing", tone = "sync" }
+"Sync Update" = { label = "同步更新", group = "ongoing", tone = "ongoing" }
 "In Production" = { label = "制作中", group = "ongoing", tone = "ongoing" }
-"Update Done" = { label = "未合集", group = "done", tone = "update" }
+"Update Done" = { label = "未合集", group = "done", tone = "done" }
 "Web ver. Done" = { label = "Web 合集", group = "done", tone = "done", note = "也可能是 TV 合集" }
-"BD ver. Done" = { label = "BD 合集", group = "done", tone = "bd", note = "也可能是 DVD 合集" }
+"BD ver. Done" = { label = "BD 合集", group = "done", tone = "done", note = "也可能是 DVD 合集" }
 "Maybe Dead" = { label = "也许不会再制作", group = "dead", tone = "dead" }
 "Dead" = { label = "不会继续制作", group = "dead", tone = "dead" }
 
