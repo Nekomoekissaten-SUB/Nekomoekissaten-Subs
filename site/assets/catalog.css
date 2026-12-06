@@ -237,7 +237,9 @@ html:not(.enhanced) .title-text, html:not(.enhanced) .alias { overflow-wrap: any
 .empty { margin-block: 1.3rem; padding: 2.5rem 1rem; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); color: var(--muted); background: var(--surface); text-align: center; }
 footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem .8rem; margin-top: 1.5rem; padding: .8rem 0 1.25rem; border-top: 1px solid var(--border); font-size: .78rem; }
 .enhanced footer { padding-bottom: max(4rem, calc(env(safe-area-inset-bottom) + 3rem)); }
-.back-top { position: fixed; z-index: 2; inset-inline-end: max(1rem, env(safe-area-inset-right)); inset-block-end: max(1rem, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: .32rem; min-height: 2.5rem; padding: .36rem .75rem; border: 1px solid var(--accent-border); border-radius: var(--radius-pill); color: var(--accent); background: var(--surface); box-shadow: var(--float-shadow); font-size: .8rem; font-weight: 600; }
+.back-top { position: fixed; z-index: 2; inset-inline-end: max(1rem, env(safe-area-inset-right)); inset-block-end: max(1rem, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; min-height: 2.5rem; padding: 0; border: 1px solid var(--accent-border); border-radius: var(--radius-pill); color: var(--accent); background: var(--surface); box-shadow: var(--float-shadow); font-weight: 600; }
+.back-top > span:first-child { font-size: 1rem; line-height: 1; }
+.back-top-label { display: none; }
 .back-top:hover { background: var(--accent-soft); }
 .copyright { color: var(--muted); text-decoration: none; }
 .copyright:hover { color: var(--accent); text-decoration: underline; }

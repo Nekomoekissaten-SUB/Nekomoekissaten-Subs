@@ -147,7 +147,7 @@ title: 字幕项目目录
       <a class="copyright" href="{{ ui.links.license.url | html.escape }}" target="_blank" rel="noopener noreferrer">{{ text "copyright" }}</a>
       {{ readme_link true }}
     </footer>
-    <button type="button" class="back-top js-only" data-aria="back_to_top" aria-label="{{ ui.aria.back_to_top | html.escape }}" hidden><span aria-hidden="true">↑</span> {{ text "back_to_top" }}</button>
+    <button type="button" class="back-top js-only" data-aria="back_to_top" aria-label="{{ ui.aria.back_to_top | html.escape }}" hidden><span aria-hidden="true">↑</span><span class="back-top-label">{{ text "back_to_top" }}</span></button>
   </main>
 </div>
 <div class="backdrop" hidden></div>
