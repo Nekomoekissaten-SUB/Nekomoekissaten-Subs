@@ -120,3 +120,11 @@ status = "BD ver. Done"
 episodes = 1
 subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Nonnon"
 extra = "JPCH"
+
+[[project]]
+title = "我的幸福婚姻 特别篇"
+title_ja = "わたしの幸せな結婚 特別篇"
+title_en = "Watashi no Shiawase na Kekkon Special"
+status = "Web ver. Done"
+episodes = 3
+extra = "JPCH"

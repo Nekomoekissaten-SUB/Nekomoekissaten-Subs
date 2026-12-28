@@ -1,7 +1,15 @@
 [[project]]
-title = "舞台剧 终将成为你 / 舞台劇 終將成為妳"
+title = "舞台剧 终将成为你"
+title_zh_hant = "舞台劇 終將成為妳"
 title_ja = "舞台「やがて君になる」"
 title_en = "Butai Yagate Kimi Ni Naru"
 status = "BD ver. Done"
 episodes = 1
 subtitle_url = "https://github.com/Nekomoekissaten-SUB/Nekomoekissaten-Storage/tree/master/Butai_Yagate_Kimi_Ni_Naru"
+
+[[project]]
+title = "无人认识的大演员"
+title_ja = "誰も知らない大物俳優"
+title_en = "Dare mo Shiranai Oomono Haiyuu"
+status = "Web ver. Done"
+episodes = 1
